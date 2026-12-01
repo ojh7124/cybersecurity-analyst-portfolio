@@ -76,20 +76,12 @@ All Sysmon events tied to the alerted process (`ProcessGuid`) were reviewed.
 
 The administrator's logon session on `DC-01` was checked for logon type, source and timing.
 
-```kql
-SecurityEvent
-| where EventID == 4624
-| where Computer has "DC-01"
-| where Account has "<account>"
-| project TimeGenerated, Account, LogonType, IpAddress, WorkstationName
-| order by TimeGenerated desc
-```
+<img width="1856" height="824" alt="Screenshot (58)" src="https://github.com/user-attachments/assets/3c78ef95-f9d6-4bd3-84fd-49ae2d57634b" />
 
-![Logon event](images/08-logon-event.png)
-
-- **Logon type:** `<type>`
+- **Logon type:** `7`
 - **Source:** `<IP / workstation>`
-- **Assessment:** `<expected / unexpected>`
+
+**Assessment:** `<expected / unexpected>`
 
 ---
 
