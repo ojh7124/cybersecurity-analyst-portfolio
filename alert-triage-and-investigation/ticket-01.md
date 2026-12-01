@@ -10,13 +10,13 @@
 - **Host:** `DC-01` (192.168.252.10)
 - **Account:** `<CORP\Administrator>`
 - **Time generated:** `2026-11-29 18:44`
-
+- **MITRE ATT&CK:** T1059.001 (Command and Scripting Interpreter: PowerShell), T1027.010 (Obfuscated Files or Information: Command Obfuscation)
+  
 ---
 
 ## 2. Detection Rule
 
-* **Rule Configuration:** Suspicious Encoded PowerShell Command Execution (Scheduled, every 5 minutes, 10-minute lookback)
-* **MITRE ATT&CK:** T1059.001 (Command and Scripting Interpreter: PowerShell), T1027.010 (Obfuscated Files or Information: Command Obfuscation)
+- **Rule Configuration:** Suspicious Encoded PowerShell Command Execution (Scheduled, every 5 minutes, 10-minute lookback)
 
 ```kql
 Event
