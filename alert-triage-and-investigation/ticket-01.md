@@ -59,7 +59,7 @@ powershell.exe -NoProfile -EncodedCommand $enc
 
 The base64 string from the alert was decoded to see what actually ran.
 
-![Decoded command](images/05-decoded-command.png)
+<img width="1920" height="1034" alt="Screenshot (53)" src="https://github.com/user-attachments/assets/5f465c8f-1ab7-426f-b315-4f46066ddf9b" />
 
 - **Decoded command:** `Get-ADComputer -Filter * | Select Name,OperatingSystem`
 - **Assessment:** Read-only query of AD computer objects. No download, execution, persistence or credential access.
