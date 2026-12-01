@@ -10,7 +10,7 @@ This investigation covers a Microsoft Sentinel alert for PowerShell launched wit
 
 The Sentinel automation rule triggered the Logic App playbook, which created the following Jira ticket.
 
-<img width="1920" height="1200" alt="Screenshot (48)" src="https://github.com/user-attachments/assets/f89ac661-d9b2-4a72-95e0-8a9f3333f83c" />
+<img width="1920" height="1028" alt="Screenshot (48)" src="https://github.com/user-attachments/assets/3abb23a2-28f0-42c8-9e49-c3ffe7b02193" />
 
 - **Ticket:** `KAN-XX`
 - **Alert name:** Encoded PowerShell Executed on `DC-01` by `<account>`
