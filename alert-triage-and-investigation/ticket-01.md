@@ -13,9 +13,9 @@
 
 ---
 
-## 2. Detection Rule & Test Scenario
+## 2. Detection Rule
 
-**Rule:** Suspicious Encoded PowerShell Command Execution (Scheduled, every 5 minutes, 10-minute lookback)
+**Rule Configuration:** Suspicious Encoded PowerShell Command Execution (Scheduled, every 5 minutes, 10-minute lookback)
 **MITRE ATT&CK:** T1059.001 (Command and Scripting Interpreter: PowerShell), T1027.010 (Obfuscated Files or Information: Command Obfuscation)
 
 ```kql
