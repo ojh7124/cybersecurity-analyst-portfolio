@@ -13,10 +13,10 @@ The Sentinel automation rule triggered the Logic App playbook, which created the
 <img width="1920" height="1038" alt="Screenshot (51)" src="https://github.com/user-attachments/assets/8b5a1a31-9660-4e14-a73d-9566cf09218b" />
 
 - **Ticket:** `KAN-16`
-- **Alert name:** Encoded PowerShell Executed on `DC-01` by `administrator`
+- **Alert name:** Encoded PowerShell Executed on `DC-01` by `Administrator`
 - **Severity:** Medium
 - **Host:** `DC-01` (192.168.252.10)
-- **Account:** `<DOMAIN\account>`
+- **Account:** `<CORP\Administrator>`
 - **Time generated:** `<timestamp>`
 
 <img width="1920" height="976" alt="Screenshot (52)" src="https://github.com/user-attachments/assets/27250731-5cd0-41aa-936b-84474c7b2941" />
