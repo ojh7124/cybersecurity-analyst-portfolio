@@ -57,7 +57,8 @@ The base64 string from the alert was decoded to see what actually ran.
 <img width="1537" height="1034" alt="Screenshot (53)" src="https://github.com/user-attachments/assets/268644ed-9f71-4044-a65a-a05d77817c20" />
 
 - **Decoded command:** `Get-ADComputer -Filter * | Select Name,OperatingSystem`
-- **Assessment:** Read-only query of AD computer objects. No download, execution, persistence or credential access.
+
+**Assessment:** Read-only query of AD computer objects. No download, execution, persistence or credential access.
 
 ### 4.2 Process chain
 
