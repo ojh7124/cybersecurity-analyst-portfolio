@@ -84,10 +84,10 @@ The administrator's logon session on `DC-01` was checked for logon type, source 
 
 <img width="1856" height="824" alt="Screenshot (58)" src="https://github.com/user-attachments/assets/3c78ef95-f9d6-4bd3-84fd-49ae2d57634b" />
 
-- **Logon type:** `7`
-- **Source:** `DC-01`
+- **Logon type:** `7` (interactive workstation/session unlock) at `18:29:55` (~2 minutes prior to the Powershell execution).
+- **Source:** `DC-01` (`127.0.0.1` loopback), following earlier internal network logons (LogonType 3`) from `192.168.252.20`.
 
-**Assessment:** `<expected / unexpected>`
+**Assessment:** The CORP\Administrator session was unlocked directly on DC-01 (LogonType 7 via loopback 127.0.0.1) shortly before the command ran, with no evidence of external or anomalous remote authentication.
 
 ---
 
