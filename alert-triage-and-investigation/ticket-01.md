@@ -48,8 +48,6 @@ Event
 
 ### 4.1 Find and decode the command
 
-
-
 <img width="1582" height="886" alt="Screenshot (54)" src="https://github.com/user-attachments/assets/9df2fb10-7096-4b5a-b50e-c38bbf19a44e" />
 
 The base64 string from the alert was decoded to see what actually ran.
@@ -62,12 +60,27 @@ The base64 string from the alert was decoded to see what actually ran.
 
 ### 4.2 Process chain
 
+```kql
+Event
+| where Source == "Microsoft-Windows-Sysmon" and EventID == 1
+| where TimeGenerated between (datetime(2026-11-29 18:30:00) .. datetime(2026-11-29 19:00:00))
+| where RenderedDescription contains "9b41a0fc-6f9e-6b0c-d201-000000001000"
+| extend d = parse_xml(EventData).DataItem.EventData.Data
+| mv-apply x = d on (summarize kv = make_bag(pack(tostring(x["@Name"]), tostring(x["#text"]))))
+| project TimeGenerated, Computer,
+          User = tostring(kv.User),
+          Image = tostring(kv.Image),
+          ParentImage = tostring(kv.ParentImage),
+          IntegrityLevel = tostring(kv.IntegrityLevel),
+          ProcessGuid = tostring(kv.ProcessGuid)
+```
+
+<img width="1852" height="826" alt="Screenshot (56)" src="https://github.com/user-attachments/assets/8f59e0a9-f61f-4cf2-a575-98bdca7fcdbe" />
+
 - **Image:** `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`
 - **Parent process:** `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`
 
 **Assessment:** The parent is another PowerShell process run by `CORP\Administrator` at High integrity, which fits an interactive admin console session. There's no Office, browser or WMI parent.
-
-![Sysmon process creation event](images/06-sysmon-process-creation.png)
 
 ### 4.3 Follow-on activity
 
