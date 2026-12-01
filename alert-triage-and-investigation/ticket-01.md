@@ -90,9 +90,12 @@ Event
 
 <img width="1920" height="984" alt="Screenshot (55)" src="https://github.com/user-attachments/assets/1769b694-abd6-4be2-9a5c-ce0ae5657609" />
 
-- **Network connections (Sysmon 3):** `<none / list>`
-- **File creation (Sysmon 11):** `<none / list>`
-- **Child processes:** `<none / list>`
+- **Network connections (Sysmon 3):** None logged for this process. The only Sysmon events tied to the `ProcessGuid` were process creation (1), file creation (11) and a DNS query (22).
+- **File creation (Sysmon 11):** `C:\Users\Administrator\AppData\Local\Temp\__PSScriptPolicyTest_pnyy2ubc.b32.ps1`. This is a temporary file PowerShell creates at startup to test the script execution policy. It's routine and not a dropped payload.
+- **DNS query (Sysmon 22):** `dc-01.corp.local`, resolving to `192.168.252.10` (DC-01 itself). This is expected, as the Active Directory cmdlet needs to locate a domain controller.
+- **Child processes:** None. A child process would have appeared in this query with the alerted `ProcessGuid` as its parent.
+
+**Assessment:** The process's activity was limited to startup behaviour and an internal lookup of the domain controller. There was no outbound connection, payload drop or child process, which supports the benign verdict.
 
 ### 4.4 Logon context
 
