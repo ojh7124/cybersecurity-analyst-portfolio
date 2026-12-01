@@ -102,7 +102,7 @@ Event
 | order by TimeGenerated asc
 ```
 
-<img width="1920" height="984" alt="Screenshot (55)" src="https://github.com/user-attachments/assets/1769b694-abd6-4be2-9a5c-ce0ae5657609" />
+<img width="1856" height="824" alt="Screenshot (55)" src="https://github.com/user-attachments/assets/4a64e428-1b4b-4d76-af20-7b67203b7835" />
 
 - **Network connections (Sysmon 3):** None logged for this process. The only Sysmon events tied to the `ProcessGuid` were process creation (1), file creation (11) and a DNS query (22).
 - **File creation (Sysmon 11):** `C:\Users\Administrator\AppData\Local\Temp\__PSScriptPolicyTest_pnyy2ubc.b32.ps1`. This is a temporary file PowerShell creates at startup to test the script execution policy. It's routine and not a dropped payload.
