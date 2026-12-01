@@ -50,6 +50,8 @@ If it was benign, I expect an interactive or known admin parent process, a read-
 
 **Assessment:** Read-only query of AD computer objects. No download, execution, persistence or credential access.
 
+---
+
 ### 4.2 Process chain
 
 <img width="1852" height="826" alt="Screenshot (56)" src="https://github.com/user-attachments/assets/8f59e0a9-f61f-4cf2-a575-98bdca7fcdbe" />
@@ -58,6 +60,8 @@ If it was benign, I expect an interactive or known admin parent process, a read-
 - **Parent process:** `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`
 
 **Assessment:** The parent is another PowerShell process run by `CORP\Administrator` at High integrity, which fits an interactive admin console session. There's no Office, browser or WMI parent.
+
+---
 
 ### 4.3 Follow-on activity
 
@@ -72,6 +76,8 @@ All Sysmon events tied to the alerted process (`ProcessGuid`) were reviewed.
 
 **Assessment:** The process's activity was limited to startup behaviour and an internal lookup of the domain controller. No network connection events, payload drops or child processes were logged for this process, which supports the benign verdict.
 
+---
+
 ### 4.4 Logon context
 
 The administrator's logon session on `DC-01` was checked for logon type, source and timing.
@@ -79,7 +85,7 @@ The administrator's logon session on `DC-01` was checked for logon type, source 
 <img width="1856" height="824" alt="Screenshot (58)" src="https://github.com/user-attachments/assets/3c78ef95-f9d6-4bd3-84fd-49ae2d57634b" />
 
 - **Logon type:** `7`
-- **Source:** `<IP / workstation>`
+- **Source:** `DC-01`
 
 **Assessment:** `<expected / unexpected>`
 
