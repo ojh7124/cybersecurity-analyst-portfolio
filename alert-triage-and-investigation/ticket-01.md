@@ -15,12 +15,10 @@
 
 ---
 
-## 2. Detection Rule & Test Scenario
+## 2. Detection Rule
 
 **Rule:** Suspicious Encoded PowerShell Command Execution (Scheduled, every 5 minutes, 10-minute lookback)
 **MITRE ATT&CK:** T1059.001 (Command and Scripting Interpreter: PowerShell), T1027.010 (Obfuscated Files or Information: Command Obfuscation)
-
-![Analytics rule configuration](images/03-analytics-rule.png)
 
 ```kql
 Event
@@ -47,8 +45,6 @@ $cmd = 'Get-ADComputer -Filter * | Select Name,OperatingSystem'
 $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
 powershell.exe -NoProfile -EncodedCommand $enc
 ```
-
-![Test command executed on DC-01](images/04-trigger-command.png)
 
 ---
 
