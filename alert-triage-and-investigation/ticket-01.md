@@ -75,13 +75,20 @@ All Sysmon events tied to the alerted process (`ProcessGuid`) were reviewed.
 ```kql
 Event
 | where Source == "Microsoft-Windows-Sysmon"
-| where TimeGenerated > ago(1h)
-| where RenderedDescription has "<ProcessGuid>"
-| project TimeGenerated, EventID, RenderedDescription
+| where TimeGenerated between (datetime(2026-11-29 18:30:00) .. datetime(2026-11-29 19:00:00))
+| where RenderedDescription contains "9b41a0fc-6f9e-6b0c-d201-000000001000"
+| extend d = parse_xml(EventData).DataItem.EventData.Data
+| mv-apply x = d on (summarize kv = make_bag(pack(tostring(x["@Name"]), tostring(x["#text"]))))
+| project TimeGenerated, EventID,
+          TargetFilename = tostring(kv.TargetFilename),
+          QueryName = tostring(kv.QueryName),
+          QueryResults = tostring(kv.QueryResults),
+          DestinationIp = tostring(kv.DestinationIp),
+          DestinationPort = tostring(kv.DestinationPort)
 | order by TimeGenerated asc
 ```
 
-![Events for the alerted process](images/07-process-guid-events.png)
+<img width="1920" height="984" alt="Screenshot (55)" src="https://github.com/user-attachments/assets/1769b694-abd6-4be2-9a5c-ce0ae5657609" />
 
 - **Network connections (Sysmon 3):** `<none / list>`
 - **File creation (Sysmon 11):** `<none / list>`
