@@ -3,19 +3,12 @@
 ## 1. Initial Alert & Ticket
 
 <img width="1920" height="1038" alt="Screenshot (51)" src="https://github.com/user-attachments/assets/8b5a1a31-9660-4e14-a73d-9566cf09218b" />
-
-- **Ticket:** `KAN-16`
-- **Alert name:** Encoded PowerShell Executed on `DC-01` by `Administrator`
-- **Severity:** Medium
-- **Host:** `DC-01` (192.168.252.10)
-- **Account:** `<CORP\Administrator>`
-- **Time generated:** `2026-11-29 18:44`
   
 ---
 
 ## 2. Detection Rule
 
-- **Rule Configuration:** Suspicious Encoded PowerShell Command Execution (Scheduled, every 5 minutes, 10-minute lookback)
+**Rule Configuration:** Suspicious Encoded PowerShell Command Execution (Scheduled, every 5 minutes, 10-minute lookback)
 
 ```kql
 Event
@@ -39,8 +32,9 @@ Event
 
 ## 3. Hypothesis
 
-- If the encoded command was malicious, I expect to see a suspicious parent process (for example Office, a browser or WMI), outbound network connections or file drops from the same process, and a command that downloads, executes or hides something.
-- If it was benign, I expect an interactive or known admin parent process, a read-only command, a logon from an expected source, and no follow-on activity.
+If the encoded command was malicious, I expect to see a suspicious parent process (for example Office, a browser or WMI), outbound network connections or file drops from the same process, and a command that downloads, executes or hides something.
+
+If it was benign, I expect an interactive or known admin parent process, a read-only command, a logon from an expected source, and no follow-on activity.
 
 ---
 
