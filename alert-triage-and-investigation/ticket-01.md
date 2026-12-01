@@ -11,8 +11,6 @@
 - **Account:** `<CORP\Administrator>`
 - **Time generated:** `2026-11-29 18:44`
 
-<img width="1920" height="976" alt="Screenshot (52)" src="https://github.com/user-attachments/assets/27250731-5cd0-41aa-936b-84474c7b2941" />
-
 ---
 
 ## 2. Detection Rule & Test Scenario
