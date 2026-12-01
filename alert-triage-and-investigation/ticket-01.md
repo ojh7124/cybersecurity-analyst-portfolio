@@ -36,14 +36,6 @@ Event
 | project TimeGenerated, Computer, HostName, User, AccountName, AccountDomain, Image, ParentImage, CommandLine, ProcessGuid
 ```
 
-**Test scenario:** To simulate a realistic false positive, an administrator-style inventory script was run in encoded form on `DC-01`.
-
-```powershell
-$cmd = 'Get-ADComputer -Filter * | Select Name,OperatingSystem'
-$enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
-powershell.exe -NoProfile -EncodedCommand $enc
-```
-
 ---
 
 ## 3. Hypothesis
@@ -59,6 +51,7 @@ powershell.exe -NoProfile -EncodedCommand $enc
 
 The base64 string from the alert was decoded to see what actually ran.
 
+<img width="1582" height="886" alt="Screenshot (54)" src="https://github.com/user-attachments/assets/9df2fb10-7096-4b5a-b50e-c38bbf19a44e" />
 <img width="1920" height="1034" alt="Screenshot (53)" src="https://github.com/user-attachments/assets/5f465c8f-1ab7-426f-b315-4f46066ddf9b" />
 
 - **Decoded command:** `Get-ADComputer -Filter * | Select Name,OperatingSystem`
