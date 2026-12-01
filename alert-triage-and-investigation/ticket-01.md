@@ -42,7 +42,7 @@ If it was benign, I expect an interactive or known admin parent process, a read-
 
 ### 4.1 Find and decode the command
 
-<img width="1582" height="886" alt="Screenshot (54)" src="https://github.com/user-attachments/assets/9df2fb10-7096-4b5a-b50e-c38bbf19a44e" />
+<img width="1560" height="824" alt="Screenshot (54)" src="https://github.com/user-attachments/assets/6ae9263d-ca67-48d7-944c-21ee910ce8c1" />
 
 The base64 string from the alert was decoded to see what actually ran.
 
