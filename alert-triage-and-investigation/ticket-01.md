@@ -96,7 +96,7 @@ Event
 - **DNS query (Sysmon 22):** `dc-01.corp.local`, resolving to `192.168.252.10` (DC-01 itself). This is expected, as the Active Directory cmdlet needs to locate a domain controller.
 - **Child processes:** None. A child process would have appeared in this query with the alerted `ProcessGuid` as its parent.
 
-**Assessment:** The process's activity was limited to startup behaviour and an internal lookup of the domain controller. There was no outbound connection, payload drop or child process, which supports the benign verdict.
+**Assessment:** The process's activity was limited to startup behaviour and an internal lookup of the domain controller. No network connection events, payload drops or child processes were logged for this process, which supports the benign verdict.
 
 ### 4.4 Logon context
 
