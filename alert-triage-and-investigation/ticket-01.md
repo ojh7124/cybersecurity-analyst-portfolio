@@ -40,6 +40,8 @@ If it was benign, I expect an interactive or known admin parent process, a read-
 
 ## 4. Investigation
 
+--
+
 ### 4.1 Find and decode the command
 
 The base64 string from the alert was decoded to see what actually ran.
