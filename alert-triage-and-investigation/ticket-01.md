@@ -52,21 +52,6 @@ The base64 string from the alert was decoded to see what actually ran.
 
 ### 4.2 Process chain
 
-```kql
-Event
-| where Source == "Microsoft-Windows-Sysmon" and EventID == 1
-| where TimeGenerated between (datetime(2026-11-29 18:30:00) .. datetime(2026-11-29 19:00:00))
-| where RenderedDescription contains "9b41a0fc-6f9e-6b0c-d201-000000001000"
-| extend d = parse_xml(EventData).DataItem.EventData.Data
-| mv-apply x = d on (summarize kv = make_bag(pack(tostring(x["@Name"]), tostring(x["#text"]))))
-| project TimeGenerated, Computer,
-          User = tostring(kv.User),
-          Image = tostring(kv.Image),
-          ParentImage = tostring(kv.ParentImage),
-          IntegrityLevel = tostring(kv.IntegrityLevel),
-          ProcessGuid = tostring(kv.ProcessGuid)
-```
-
 <img width="1852" height="826" alt="Screenshot (56)" src="https://github.com/user-attachments/assets/8f59e0a9-f61f-4cf2-a575-98bdca7fcdbe" />
 
 - **Image:** `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`
@@ -77,22 +62,6 @@ Event
 ### 4.3 Follow-on activity
 
 All Sysmon events tied to the alerted process (`ProcessGuid`) were reviewed.
-
-```kql
-Event
-| where Source == "Microsoft-Windows-Sysmon"
-| where TimeGenerated between (datetime(2026-11-29 18:30:00) .. datetime(2026-11-29 19:00:00))
-| where RenderedDescription contains "9b41a0fc-6f9e-6b0c-d201-000000001000"
-| extend d = parse_xml(EventData).DataItem.EventData.Data
-| mv-apply x = d on (summarize kv = make_bag(pack(tostring(x["@Name"]), tostring(x["#text"]))))
-| project TimeGenerated, EventID,
-          TargetFilename = tostring(kv.TargetFilename),
-          QueryName = tostring(kv.QueryName),
-          QueryResults = tostring(kv.QueryResults),
-          DestinationIp = tostring(kv.DestinationIp),
-          DestinationPort = tostring(kv.DestinationPort)
-| order by TimeGenerated asc
-```
 
 <img width="1856" height="824" alt="Screenshot (55)" src="https://github.com/user-attachments/assets/4a64e428-1b4b-4d76-af20-7b67203b7835" />
 
