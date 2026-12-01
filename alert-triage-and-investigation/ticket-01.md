@@ -19,7 +19,7 @@ The Sentinel automation rule triggered the Logic App playbook, which created the
 - **Account:** `<DOMAIN\account>`
 - **Time generated:** `<timestamp>`
 
-![Sentinel incident and entities](images/02-sentinel-incident.png)
+<img width="1920" height="976" alt="Screenshot (52)" src="https://github.com/user-attachments/assets/27250731-5cd0-41aa-936b-84474c7b2941" />
 
 ---
 
