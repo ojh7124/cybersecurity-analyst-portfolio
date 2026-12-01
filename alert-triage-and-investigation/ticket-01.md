@@ -62,9 +62,9 @@ The base64 string from the alert was decoded to see what actually ran.
 
 ### 4.2 Process chain
 
-- **Image:** `<powershell.exe path>`
-- **Parent process:** `<ParentImage>`
-- **Assessment:** `<expected for an interactive admin session / unexpected>`
+- **Image:** `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`
+- **Parent process:** `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`
+- **Assessment:** The parent is another PowerShell process run by `CORP\Administrator` at High integrity, which fits an interactive admin console session. There's no Office, browser or WMI parent.
 
 ![Sysmon process creation event](images/06-sysmon-process-creation.png)
 
