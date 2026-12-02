@@ -12,7 +12,7 @@ Suspicious Encoded PowerShell Command Execution (Scheduled, every 5 minutes, 10-
 
 ```kql
 Event
-| where TimeGenerated > ago(10m)
+| where ingestion_time() > ago(5m)
 | where Source == "Microsoft-Windows-Sysmon" and EventID == 1
 | extend d = parse_xml(EventData).DataItem.EventData.Data
 | mv-apply x = d on (summarize kv = make_bag(pack(tostring(x["@Name"]), tostring(x["#text"]))))
