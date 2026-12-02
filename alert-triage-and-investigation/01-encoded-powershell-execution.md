@@ -8,7 +8,7 @@
 
 ## 2. Detection Rule
 
-Suspicious Encoded PowerShell Command Execution (Scheduled, every 5 minutes, 10-minute lookback).
+Suspicious Encoded PowerShell Command Execution (Scheduled, every 5 minutes, 1 day lookback).
 
 ```kql
 Event
