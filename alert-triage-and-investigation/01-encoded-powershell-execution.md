@@ -42,7 +42,7 @@ Event
 | extend MitreTechniques = "T1059.001 (PowerShell), T1027.010 (Command Obfuscation)"
 | project TimeGenerated, Computer, HostName, User, AccountName, AccountDomain,
           SourceIP, LogonType, IntegrityLevel, Image, ProcessId,
-          CommandLine, ParentImage, ParentCommandLine, SHA256, ProcessGuid
+          CommandLine, ParentImage, ParentCommandLine, SHA256, ProcessGuid, MitreTechniques
 ```
 
 ---
