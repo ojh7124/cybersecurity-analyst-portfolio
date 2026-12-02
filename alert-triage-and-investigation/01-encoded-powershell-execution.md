@@ -12,6 +12,7 @@ Suspicious Encoded PowerShell Command Execution (Scheduled, every 5 minutes, 10-
 
 ```kql
 Event
+| where TimeGenerated > ago(10m)
 | where Source == "Microsoft-Windows-Sysmon" and EventID == 1
 | extend d = parse_xml(EventData).DataItem.EventData.Data
 | mv-apply x = d on (summarize kv = make_bag(pack(tostring(x["@Name"]), tostring(x["#text"]))))
@@ -36,8 +37,10 @@ Event
     | extend LogonId = tolower(TargetLogonId)
     | summarize arg_max(TimeGenerated, IpAddress, LogonType) by Computer, LogonId
   ) on Computer, LogonId
+| extend SourceIP = iff(isempty(IpAddress) or IpAddress == "-", "None (local logon)", IpAddress),
+         LogonType = iff(isempty(tostring(LogonType)), "Unknown", tostring(LogonType))
 | project TimeGenerated, Computer, HostName, User, AccountName, AccountDomain,
-          SourceIP = IpAddress, LogonType, IntegrityLevel, Image, ProcessId,
+          SourceIP, LogonType, IntegrityLevel, Image, ProcessId,
           CommandLine, ParentImage, ParentCommandLine, SHA256, ProcessGuid
 ```
 
