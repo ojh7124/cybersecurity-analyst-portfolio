@@ -18,14 +18,27 @@ Event
 | extend Image = tostring(kv.Image),
          CommandLine = tostring(kv.CommandLine),
          ParentImage = tostring(kv.ParentImage),
+         ParentCommandLine = tostring(kv.ParentCommandLine),
          ProcessGuid = tostring(kv.ProcessGuid),
-         User = tostring(kv.User)
+         ProcessId = tostring(kv.ProcessId),
+         User = tostring(kv.User),
+         LogonId = tolower(tostring(kv.LogonId)),
+         IntegrityLevel = tostring(kv.IntegrityLevel),
+         SHA256 = extract(@"SHA256=([A-Fa-f0-9]{64})", 1, tostring(kv.Hashes))
 | where Image has_any ("powershell.exe", "pwsh.exe")
 | where CommandLine matches regex @"(?i)\s-(e|ec|enc|encodedcommand)\s+[A-Za-z0-9+/=]{20,}"
 | extend HostName = tostring(split(Computer, ".")[0]),
          AccountName = tostring(split(User, "\\")[1]),
          AccountDomain = tostring(split(User, "\\")[0])
-| project TimeGenerated, Computer, HostName, User, AccountName, AccountDomain, Image, ParentImage, CommandLine, ProcessGuid
+| join kind=leftouter (
+    SecurityEvent
+    | where EventID == 4624
+    | extend LogonId = tolower(TargetLogonId)
+    | summarize arg_max(TimeGenerated, IpAddress, LogonType) by Computer, LogonId
+  ) on Computer, LogonId
+| project TimeGenerated, Computer, HostName, User, AccountName, AccountDomain,
+          SourceIP = IpAddress, LogonType, IntegrityLevel, Image, ProcessId,
+          CommandLine, ParentImage, ParentCommandLine, SHA256, ProcessGuid
 ```
 
 ---
