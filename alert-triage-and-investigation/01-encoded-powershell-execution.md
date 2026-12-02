@@ -8,8 +8,6 @@
 
 ## 2. Detection Rule
 
-Suspicious Encoded PowerShell Command Execution (Scheduled, every 5 minutes, 1 day lookback).
-
 ```kql
 Event
 | where ingestion_time() > ago(5m)
