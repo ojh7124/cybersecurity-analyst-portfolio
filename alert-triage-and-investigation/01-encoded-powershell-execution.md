@@ -1,4 +1,4 @@
-# Investigation 01: Suspicious Encoded PowerShell Execution (False Positive)
+# Investigation 01: Suspicious Encoded PowerShell Execution (Benign Positive)
 
 ## 1. Initial Alert & Ticket
 
