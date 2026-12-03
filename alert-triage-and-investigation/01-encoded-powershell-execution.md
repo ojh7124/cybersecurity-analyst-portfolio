@@ -222,4 +222,5 @@ No malicious indicators were identified.
 
 ## 6. Ticket Documentation
 
-<img width="1920" height="1036" alt="Screenshot (69)" src="https://github.com/user-attachments/assets/02a5f64e-46b3-4a46-9ef7-96f49e080264" />
+<img width="1920" height="1036" alt="Screenshot (70)" src="https://github.com/user-attachments/assets/c47f9d64-ff57-4a2c-bb0a-2a695e78270a" />
+
