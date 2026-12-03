@@ -122,15 +122,72 @@ Event
 
 ### 3.3 Checking follow-on activity
 
+<details>
+<summary>Show full KQL</summary>
+
+```kql
+let EncodedGuid = "9b41a0fc-ab07-6b11-0c01-000000001200";
+Event
+| where TimeGenerated between (datetime(2026-12-03 17:46) .. datetime(2026-12-03 18:15))
+| where Source == "Microsoft-Windows-Sysmon" and EventID in (1, 3, 11, 22)
+| where Computer has "DC-01"
+| where EventData has EncodedGuid
+| extend Activity = case(
+    EventID == 1,  "Process created",
+    EventID == 3,  "Network connection",
+    EventID == 11, "File created",
+    EventID == 22, "DNS query",
+    "Other")
+| parse EventData with * 'Name="Image">' Image '<' *
+| parse EventData with * 'Name="CommandLine">' CommandLine '<' *
+| parse EventData with * 'Name="DestinationIp">' DestinationIp '<' *
+| parse EventData with * 'Name="DestinationPort">' DestinationPort '<' *
+| parse EventData with * 'Name="TargetFilename">' TargetFilename '<' *
+| parse EventData with * 'Name="QueryName">' QueryName '<' *
+| project TimeGenerated, Activity, Image, CommandLine, DestinationIp, DestinationPort, TargetFilename, QueryName
+| sort by TimeGenerated asc
 <img width="1810" height="824" alt="4 3" src="https://github.com/user-attachments/assets/f7bcda4f-a35b-48c5-a1ca-9ae5e0a30438" />
+```
+
+</details>
 
 ---
 
-### 3.4a Get the LogonId from the encoded process 
+### 3.4a Get the LogonId from the encoded process
+
+<details>
+<summary>Show full KQL</summary>
+
+```kql
+Event
+| where TimeGenerated between (datetime(2026-12-03 17:46) .. datetime(2026-12-03 17:47))
+| where Source == "Microsoft-Windows-Sysmon" and EventID == 1
+| where Computer has "DC-01"
+| where EventData has "9b41a0fc-ab07-6b11-0c01-000000001200"
+| parse EventData with * 'Name="LogonId">' LogonId '<' *
+| project TimeGenerated, LogonId
+```
+
+</details>
 
 <img width="1810" height="824" alt="4 4a" src="https://github.com/user-attachments/assets/cf41a745-0e05-440c-ba9a-7b4063cee7d5" />
 
 ### 3.4b Find the logon that created that session
+
+<details>
+<summary>Show full KQL</summary>
+
+```kql
+let SessionLogonId = "0x9755c";   // e.g. 0x5a3f21
+SecurityEvent
+| where TimeGenerated between (datetime(2026-12-03 00:00) .. datetime(2026-12-03 17:47))
+| where Computer has "DC-01"
+| where EventID == 4624
+| where TargetLogonId == SessionLogonId
+| project TimeGenerated, TargetAccount, LogonType, LogonTypeName, IpAddress, WorkstationName, LogonProcessName, AuthenticationPackageName
+```
+
+</details>
 
 <img width="1810" height="824" alt="4 4b" src="https://github.com/user-attachments/assets/9a8d04a3-d3b9-45d0-8df5-9e65a3a5c7ab" />
 
