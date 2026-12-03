@@ -151,6 +151,8 @@ Event
 
 </details>
 
+<img width="1810" height="824" alt="4 3" src="https://github.com/user-attachments/assets/96ae9ccd-549a-4050-8e42-30d1452f956c" />
+
 ---
 
 ### 3.4a Get the LogonId from the encoded process
