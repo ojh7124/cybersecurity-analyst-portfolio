@@ -93,7 +93,7 @@ Event
 
 <img width="1810" height="824" alt="4 2a" src="https://github.com/user-attachments/assets/457e04f9-8499-4ffd-9dae-8976240dabc1" />
 
-### 3.2b Pivot off the GUID to find process chain 
+### 3.2b Pivot off the GUID to find the process chain 
 
 <details>
 <summary>Show full KQL</summary>
