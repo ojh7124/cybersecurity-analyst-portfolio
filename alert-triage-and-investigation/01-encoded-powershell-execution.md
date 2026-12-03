@@ -51,7 +51,7 @@ Event
 
 <img width="1810" height="824" alt="4 1a" src="https://github.com/user-attachments/assets/acfe3bec-dd54-475d-b8d9-e92d3ab916e8" />
 
-### 3.1a Decode the command
+### 3.1b Decode the command
 
 <img width="1538" height="1034" alt="4 1b" src="https://github.com/user-attachments/assets/ddb291f5-ded6-46e1-a614-789de42823f8" />
 
@@ -61,7 +61,7 @@ Event
 
 <img width="1810" height="824" alt="4 2a" src="https://github.com/user-attachments/assets/457e04f9-8499-4ffd-9dae-8976240dabc1" />
 
-### 3.2a Pivot off the GUID to find process chain 
+### 3.2ab Pivot off the GUID to find process chain 
 
 <img width="1810" height="824" alt="4 2b" src="https://github.com/user-attachments/assets/0996e426-1776-4613-a3b8-6039a2cee600" />
 
@@ -77,7 +77,7 @@ Event
 
 <img width="1810" height="824" alt="4 4a" src="https://github.com/user-attachments/assets/cf41a745-0e05-440c-ba9a-7b4063cee7d5" />
 
-### 3.4a Find the logon that created that session
+### 3.4ab Find the logon that created that session
 
 <img width="1810" height="824" alt="4 4b" src="https://github.com/user-attachments/assets/9a8d04a3-d3b9-45d0-8df5-9e65a3a5c7ab" />
 
