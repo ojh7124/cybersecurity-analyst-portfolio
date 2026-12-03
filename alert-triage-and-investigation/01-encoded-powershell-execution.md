@@ -7,9 +7,6 @@
 ---
 
 ## 2. Detection Rule
-
-<details>
-<summary>Show full KQL</summary>
          
 ```kql
 Event
@@ -45,8 +42,6 @@ Event
           SourceIP, LogonType, IntegrityLevel, Image, ProcessId,
           CommandLine, ParentImage, ParentCommandLine, SHA256, ProcessGuid, MitreTechniques
 ```
-
-</details>
 
 ---
 
