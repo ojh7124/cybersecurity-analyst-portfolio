@@ -195,7 +195,7 @@ SecurityEvent
 
 ---
 
-## 5. Key Artifacts & IOCs
+## 4. Key Artifacts & IOCs
 
 | Artifact | Value |
 |---|---|
@@ -211,7 +211,7 @@ No malicious indicators were identified.
 
 ---
 
-## 6. Conclusion
+## 5. Conclusion
 
 - **Verdict:** False Positive (benign administrative activity)
 - **Rule severity:** Medium
@@ -224,8 +224,6 @@ No malicious indicators were identified.
 
 ---
 
-## 7. Ticket Documentation
+## 6. Ticket Documentation
 
-The ticket was updated with the full investigation notes and closed with the final verdict.
-
-![Final Jira ticket documentation](images/09-jira-ticket-
+<img width="1920" height="1036" alt="Screenshot (69)" src="https://github.com/user-attachments/assets/02a5f64e-46b3-4a46-9ef7-96f49e080264" />
