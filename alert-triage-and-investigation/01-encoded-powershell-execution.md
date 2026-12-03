@@ -45,64 +45,41 @@ Event
 
 ---
 
-## 3. Hypothesis
+## 3. Investigation
 
-If the encoded command was malicious, I expect to see a suspicious parent process (for example Office, a browser or WMI), outbound network connections or file drops from the same process, and a command that downloads, executes or hides something.
+### 3.1a Find the encoded command
 
-If it was benign, I expect an interactive or known admin parent process, a read-only command, a logon from an expected source, and no follow-on activity.
+<img width="1810" height="824" alt="4 1a" src="https://github.com/user-attachments/assets/acfe3bec-dd54-475d-b8d9-e92d3ab916e8" />
 
----
+### 3.1a Decode the command
 
-## 4. Investigation
-
-### 4.1 Find and decode the command
-
-<img width="1854" height="824" alt="Screenshot (57)" src="https://github.com/user-attachments/assets/1b0baccb-1c48-4dfb-bc75-d1d89f30ae18" />
-
-<img width="1537" height="1034" alt="Screenshot (53)" src="https://github.com/user-attachments/assets/268644ed-9f71-4044-a65a-a05d77817c20" />
-
-- **Decoded command:** `Get-ADComputer -Filter * | Select Name,OperatingSystem`
-
-**Assessment:** Read-only query of AD computer objects. No download, execution, persistence or credential access.
+<img width="1538" height="1034" alt="4 1b" src="https://github.com/user-attachments/assets/ddb291f5-ded6-46e1-a614-789de42823f8" />
 
 ---
 
-### 4.2 Process chain
+### 3.2a Get the parent's GUID
 
-<img width="1852" height="826" alt="Screenshot (56)" src="https://github.com/user-attachments/assets/8f59e0a9-f61f-4cf2-a575-98bdca7fcdbe" />
+<img width="1810" height="824" alt="4 2a" src="https://github.com/user-attachments/assets/457e04f9-8499-4ffd-9dae-8976240dabc1" />
 
-- **Image:** `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`
-- **Parent process:** `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`
+### 3.2a Pivot off the GUID to find process chain 
 
-**Assessment:** The parent is another PowerShell process run by `CORP\Administrator` at High integrity, which fits an interactive admin console session. There's no Office, browser or WMI parent.
-
----
-
-### 4.3 Follow-on activity
-
-All Sysmon events tied to the alerted process (`ProcessGuid`) were reviewed.
-
-<img width="1856" height="824" alt="Screenshot (55)" src="https://github.com/user-attachments/assets/4a64e428-1b4b-4d76-af20-7b67203b7835" />
-
-- **Network connections (Sysmon 3):** None logged for this process. The only Sysmon events tied to the `ProcessGuid` were process creation (1), file creation (11) and a DNS query (22).
-- **File creation (Sysmon 11):** `C:\Users\Administrator\AppData\Local\Temp\__PSScriptPolicyTest_pnyy2ubc.b32.ps1`. This is a temporary file PowerShell creates at startup to test the script execution policy. It's routine and not a dropped payload.
-- **DNS query (Sysmon 22):** `dc-01.corp.local`, resolving to `192.168.252.10` (DC-01 itself). This is expected, as the Active Directory cmdlet needs to locate a domain controller.
-- **Child processes:** None. A child process would have appeared in this query with the alerted `ProcessGuid` as its parent.
-
-**Assessment:** The process's activity was limited to startup behaviour and an internal lookup of the domain controller. No network connection events, payload drops or child processes were logged for this process, which supports the benign verdict.
+<img width="1810" height="824" alt="4 2b" src="https://github.com/user-attachments/assets/0996e426-1776-4613-a3b8-6039a2cee600" />
 
 ---
 
-### 4.4 Logon context
+### 3.3 Checking follow-on activity
 
-The administrator's logon session on `DC-01` was checked for logon type, source and timing.
+<img width="1810" height="824" alt="4 3" src="https://github.com/user-attachments/assets/f7bcda4f-a35b-48c5-a1ca-9ae5e0a30438" />
 
-<img width="1856" height="824" alt="Screenshot (58)" src="https://github.com/user-attachments/assets/3c78ef95-f9d6-4bd3-84fd-49ae2d57634b" />
+---
 
-- **Logon type:** `7` (interactive workstation/session unlock) at `18:29:55` (~2 minutes prior to the Powershell execution).
-- **Source:** `DC-01` (`127.0.0.1` loopback), following earlier internal network logons (`LogonType 3`) from `192.168.252.20`.
+### 3.4a Get the LogonId from the encoded process 
 
-**Assessment:** The CORP\Administrator session was unlocked directly on `DC-01` (`LogonType 7` via loopback `127.0.0.1`) shortly before the command ran, with no evidence of external or anomalous remote authentication.
+<img width="1810" height="824" alt="4 4a" src="https://github.com/user-attachments/assets/cf41a745-0e05-440c-ba9a-7b4063cee7d5" />
+
+### 3.4a Find the logon that created that session
+
+<img width="1810" height="824" alt="4 4b" src="https://github.com/user-attachments/assets/9a8d04a3-d3b9-45d0-8df5-9e65a3a5c7ab" />
 
 ---
 
