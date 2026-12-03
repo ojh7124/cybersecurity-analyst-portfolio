@@ -8,6 +8,9 @@
 
 ## 2. Detection Rule
 
+<details>
+<summary>Show full KQL</summary>
+         
 ```kql
 Event
 | where ingestion_time() > ago(5m)
@@ -42,6 +45,8 @@ Event
           SourceIP, LogonType, IntegrityLevel, Image, ProcessId,
           CommandLine, ParentImage, ParentCommandLine, SHA256, ProcessGuid, MitreTechniques
 ```
+
+</details>
 
 ---
 
