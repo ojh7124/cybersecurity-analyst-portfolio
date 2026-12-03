@@ -54,6 +54,23 @@ Event
 
 ### 3.1a Find the encoded command
 
+<details>
+<summary>Show full KQL</summary>
+         
+```kql
+Event
+| where TimeGenerated between (datetime(2026-12-03 17:40) .. datetime(2026-12-03 17:55))
+| where Source == "Microsoft-Windows-Sysmon" and EventID == 1
+| where Computer has "DC-01"
+| where EventData has "9b41a0fc-ab07-6b11-0c01-000000001200"
+| parse EventData with * 'Name="User">' User '<' *
+| parse EventData with * 'Name="CommandLine">' CommandLine '<' *
+| parse EventData with * 'Name="ParentCommandLine">' ParentCommandLine '<' *
+| project TimeGenerated, Computer, User, CommandLine, ParentCommandLine
+```
+
+</details>
+
 <img width="1810" height="824" alt="4 1a" src="https://github.com/user-attachments/assets/acfe3bec-dd54-475d-b8d9-e92d3ab916e8" />
 
 ### 3.1b Decode the command
@@ -64,9 +81,45 @@ Event
 
 ### 3.2a Get the parent's GUID
 
+<details>
+<summary>Show full KQL</summary>
+         
+```kql
+Event
+| where TimeGenerated between (datetime(2026-12-03 17:40) .. datetime(2026-12-03 17:55))
+| where Source == "Microsoft-Windows-Sysmon" and EventID == 1
+| where Computer has "DC-01"
+| where EventData has "9b41a0fc-ab07-6b11-0c01-000000001200"
+| parse EventData with * 'Name="ParentProcessGuid">' ParentProcessGuid '<' *
+| project TimeGenerated, ParentProcessGuid
+```
+
+</details>
+
 <img width="1810" height="824" alt="4 2a" src="https://github.com/user-attachments/assets/457e04f9-8499-4ffd-9dae-8976240dabc1" />
 
 ### 3.2b Pivot off the GUID to find process chain 
+
+<details>
+<summary>Show full KQL</summary>
+         
+```kql
+let ParentGuid = "9b41a0fc-aab0-6b11-0201-000000001200";
+Event
+| where TimeGenerated between (datetime(2026-12-03 00:00) .. datetime(2026-12-03 18:00))
+| where Source == "Microsoft-Windows-Sysmon" and EventID == 1
+| where Computer has "DC-01"
+| where EventData has ParentGuid
+| parse EventData with * 'Name="ProcessGuid">' ProcessGuid '<' *
+| parse EventData with * 'Name="Image">' Image '<' *
+| parse EventData with * 'Name="CommandLine">' CommandLine '<' *
+| parse EventData with * 'Name="ParentImage">' ParentImage '<' *
+| parse EventData with * 'Name="User">' User '<' *
+| project TimeGenerated, User, ParentImage, Image, CommandLine, ProcessGuid
+| sort by TimeGenerated asc
+```
+
+</details>
 
 <img width="1810" height="824" alt="4 2b" src="https://github.com/user-attachments/assets/0996e426-1776-4613-a3b8-6039a2cee600" />
 
