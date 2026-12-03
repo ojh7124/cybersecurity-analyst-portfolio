@@ -2,8 +2,8 @@
 
 ## 1. Initial Alert & Ticket
 
-<img width="1920" height="1038" alt="Screenshot (51)" src="https://github.com/user-attachments/assets/8b5a1a31-9660-4e14-a73d-9566cf09218b" />
-  
+<img width="1920" height="1034" alt="Ticket" src="https://github.com/user-attachments/assets/88bb084a-1cd1-4765-aaa6-ae95d49c0d3d" />
+
 ---
 
 ## 2. Detection Rule
