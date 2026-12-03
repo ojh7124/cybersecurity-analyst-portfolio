@@ -217,10 +217,6 @@ No malicious indicators were identified.
 - **Rule severity:** Medium
 - **Framework mapping:** MITRE ATT&CK T1059.001 (PowerShell), T1027.010 (Command Obfuscation)
 - **Summary:** The rule correctly detected encoded PowerShell on a high-value asset, but the activity was an authorised, read-only AD query by an administrator, with no suspicious parent process and no follow-on activity.
-- **Tuning recommendations:**
-  - Exclude the known administrator account and approved script path or hash for this host, rather than disabling the rule.
-  - Keep the rule at full sensitivity for non-admin accounts and for non-DC hosts.
-  - Consider enabling PowerShell script block logging (event 4104) so decoded commands are visible directly in the alert.
 
 ---
 
