@@ -48,25 +48,25 @@ Event
 ## 3. Investigation
 
 ### 3.1a Find the encoded command
-**Looking for:** The Sysmon process creation event (EID 1) for the alert, to get the full encoded command line.
-**Found:** One event at 17:46:47 UTC: `CORP\Administrator` ran `powershell.exe -NoProfile -EncodedCommand` on DC-01.
+- **Looking for:** The Sysmon process creation event (EID 1) for the alert, to get the full encoded command line.
+- **Found:** One event at 17:46:47 UTC: `CORP\Administrator` ran `powershell.exe -NoProfile -EncodedCommand` on DC-01.
 <img width="1810" height="824" alt="4 1a" src="https://github.com/user-attachments/assets/acfe3bec-dd54-475d-b8d9-e92d3ab916e8" />
 
 ### 3.1b Decode the command
-**Looking for:** What the Base64 string actually runs, because encoding hides the command's intent and attackers use it to evade detection.
-**Found:** `Get-CimInstance Win32_OperatingSystem | Select CSName,Caption,Version`, a read-only system information query (T1082).
+- **Looking for:** What the Base64 string actually runs, because encoding hides the command's intent and attackers use it to evade detection.
+- **Found:** `Get-CimInstance Win32_OperatingSystem | Select CSName,Caption,Version`, a read-only system information query (T1082).
 <img width="1538" height="1034" alt="4 1b" src="https://github.com/user-attachments/assets/ddb291f5-ded6-46e1-a614-789de42823f8" />
 
 ---
 
 ### 3.2a Get the parent process GUID
-**Looking for:** The parent process GUID, because it's the unique ID needed to trace exactly which process launched the encoded command.
-**Found:** Parent GUID `{9b41a0fc-aab0-6b11-0201-000000001200}`.
+- **Looking for:** The parent process GUID, because it's the unique ID needed to trace exactly which process launched the encoded command.
+- **Found:** Parent GUID `{9b41a0fc-aab0-6b11-0201-000000001200}`.
 <img width="1810" height="824" alt="4 2a" src="https://github.com/user-attachments/assets/457e04f9-8499-4ffd-9dae-8976240dabc1" />
 
 ### 3.2b Pivot off the GUID to find the process chain 
-**Looking for:** What launched the parent PowerShell, and anything else run from it, because a suspicious parent (e.g. Word, a script host or a web server) would point to compromise.
-**Found:** `explorer.exe → powershell.exe → powershell.exe -EncodedCommand`. PowerShell was opened manually by the user, and nothing else was spawned.
+- **Looking for:** What launched the parent PowerShell, and anything else run from it, because a suspicious parent (e.g. Word, a script host or a web server) would point to compromise.
+- **Found:** `explorer.exe → powershell.exe → powershell.exe -EncodedCommand`. PowerShell was opened manually by the user, and nothing else was spawned.
 
 <details>
 <summary>Show full KQL</summary>
@@ -94,8 +94,8 @@ Event
 ---
 
 ### 3.3 Checking follow-on activity
-**Looking for:** Any child processes (EID 1), network connections (EID 3), file creations (EID 11) or DNS queries (EID 22) from the encoded process, because malicious PowerShell usually downloads, drops or launches something next.
-**Found:** No child processes, network connections or DNS queries. The only file created was `__PSScriptPolicyTest_oe0seo2a.l2s.ps1`, which PowerShell creates on every startup.
+- **Looking for:** Any child processes (EID 1), network connections (EID 3), file creations (EID 11) or DNS queries (EID 22) from the encoded process, because malicious PowerShell usually downloads, drops or launches something next.
+- **Found:** No child processes, network connections or DNS queries. The only file created was `__PSScriptPolicyTest_oe0seo2a.l2s.ps1`, which PowerShell creates on every startup.
 
 <details>
 <summary>Show full KQL</summary>
@@ -131,13 +131,13 @@ Event
 ---
 
 ### 3.4a Get the LogonId from the encoded process
-**Looking for:** The logon session ID the encoded process ran under, because it links the process to the logon that created it.
-**Found:** LogonId `0x9755c`.
+- **Looking for:** The logon session ID the encoded process ran under, because it links the process to the logon that created it.
+- **Found:** LogonId `0x9755c`.
 <img width="1810" height="824" alt="4 4a" src="https://github.com/user-attachments/assets/cf41a745-0e05-440c-ba9a-7b4063cee7d5" />
 
 ### 3.4b Find the logon that created that session
-**Looking for:** How that session was created, because a remote logon (RDP or network) to a DC would be far more suspicious than someone at the console.
-**Found:** Security EID 4624 at 17:35:34 UTC: LogonType 2 (Interactive), User32, 127.0.0.1. This was an interactive console logon with no remote source.
+- **Looking for:** How that session was created, because a remote logon (RDP or network) to a DC would be far more suspicious than someone at the console.
+- **Found:** Security EID 4624 at 17:35:34 UTC: LogonType 2 (Interactive), User32, 127.0.0.1. This was an interactive console logon with no remote source.
 <img width="1810" height="824" alt="4 4b" src="https://github.com/user-attachments/assets/9a8d04a3-d3b9-45d0-8df5-9e65a3a5c7ab" />
 
 ---
