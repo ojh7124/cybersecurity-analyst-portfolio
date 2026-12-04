@@ -157,39 +157,9 @@ Event
 
 ### 3.4a Get the LogonId from the encoded process
 
-<details>
-<summary>Show full KQL</summary>
-
-```kql
-Event
-| where TimeGenerated between (datetime(2026-12-03 17:46) .. datetime(2026-12-03 17:47))
-| where Source == "Microsoft-Windows-Sysmon" and EventID == 1
-| where Computer has "DC-01"
-| where EventData has "9b41a0fc-ab07-6b11-0c01-000000001200"
-| parse EventData with * 'Name="LogonId">' LogonId '<' *
-| project TimeGenerated, LogonId
-```
-
-</details>
-
 <img width="1810" height="824" alt="4 4a" src="https://github.com/user-attachments/assets/cf41a745-0e05-440c-ba9a-7b4063cee7d5" />
 
 ### 3.4b Find the logon that created that session
-
-<details>
-<summary>Show full KQL</summary>
-
-```kql
-let SessionLogonId = "0x9755c";   // e.g. 0x5a3f21
-SecurityEvent
-| where TimeGenerated between (datetime(2026-12-03 00:00) .. datetime(2026-12-03 17:47))
-| where Computer has "DC-01"
-| where EventID == 4624
-| where TargetLogonId == SessionLogonId
-| project TimeGenerated, TargetAccount, LogonType, LogonTypeName, IpAddress, WorkstationName, LogonProcessName, AuthenticationPackageName
-```
-
-</details>
 
 <img width="1810" height="824" alt="4 4b" src="https://github.com/user-attachments/assets/9a8d04a3-d3b9-45d0-8df5-9e65a3a5c7ab" />
 
