@@ -49,23 +49,6 @@ Event
 
 ### 3.1a Find the encoded command
 
-<details>
-<summary>Show full KQL</summary>
-         
-```kql
-Event
-| where TimeGenerated between (datetime(2026-12-03 17:40) .. datetime(2026-12-03 17:55))
-| where Source == "Microsoft-Windows-Sysmon" and EventID == 1
-| where Computer has "DC-01"
-| where EventData has "9b41a0fc-ab07-6b11-0c01-000000001200"
-| parse EventData with * 'Name="User">' User '<' *
-| parse EventData with * 'Name="CommandLine">' CommandLine '<' *
-| parse EventData with * 'Name="ParentCommandLine">' ParentCommandLine '<' *
-| project TimeGenerated, Computer, User, CommandLine, ParentCommandLine
-```
-
-</details>
-
 <img width="1810" height="824" alt="4 1a" src="https://github.com/user-attachments/assets/acfe3bec-dd54-475d-b8d9-e92d3ab916e8" />
 
 ### 3.1b Decode the command
