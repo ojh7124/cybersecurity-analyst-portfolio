@@ -142,7 +142,7 @@ Event
 
 ---
 
-## 4. Key Artefacts
+## 4. Key Artifacts
 
 | Artifact | Value |
 |---|---|
