@@ -133,28 +133,28 @@ Event
 
 ---
 
-## 4. Key Artifacts & IOCs
+## 4. Key Artefacts & IOCs
 
 | Artifact | Value |
 |---|---|
 | Host | `DC-01` (192.168.252.10) |
-| Account | `<DOMAIN\account>` |
-| Process | `<powershell.exe path>` |
-| Parent process | `<ParentImage>` |
-| Decoded command | `Get-ADComputer -Filter * \| Select Name,OperatingSystem` |
-| Follow-on activity | `<none observed>` |
-| Time of activity | `<timestamp>` |
-
-No malicious indicators were identified.
+| Account | `CORP\Administrator` |
+| Process | `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe` |
+| Process GUID | `{9b41a0fc-ab07-6b11-0c01-000000001200}` |
+| Parent process | `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe` (launched by `explorer.exe`) |
+| Decoded command | `Get-CimInstance Win32_OperatingSystem \| Select CSName,Caption,Version` |
+| Logon session | `0x9755c`, interactive console logon (4624, type 2) at 17:35:34 UTC |
+| Follow-on activity | None observed (only `__PSScriptPolicyTest_oe0seo2a.l2s.ps1`, expected PowerShell behaviour) |
+| Time of activity | 2026-12-03 17:46:47 UTC |
 
 ---
 
 ## 5. Conclusion
 
-- **Verdict:** False Positive (benign administrative activity)
+- **Verdict:** Benign Positive
 - **Rule severity:** Medium
 - **Framework mapping:** MITRE ATT&CK T1059.001 (PowerShell), T1027.010 (Command Obfuscation)
-- **Summary:** The rule correctly detected encoded PowerShell on a high-value asset, but the activity was an authorised, read-only AD query by an administrator, with no suspicious parent process and no follow-on activity.
+- **Summary:** The rule correctly detected encoded PowerShell on a high-value asset, but the activity was an authorised, read-only system information query by an administrator, with no suspicious parent process and no follow-on activity.
 
 ---
 
