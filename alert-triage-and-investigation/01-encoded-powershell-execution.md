@@ -139,7 +139,7 @@ Event
 ### 3.4b Find the logon that created that session
 - **Looking for:** How that session was created, because a remote logon (RDP or network) to a DC would be far more suspicious than someone at the console.
 - **Found:** Security EID 4624 at 17:35:34 UTC: LogonType 2 (Interactive), User32, 127.0.0.1. This was an interactive console logon with no remote source.
-<img width="1810" height="824" alt="4 4b" src="https://github.com/user-attachments/assets/9a8d04a3-d3b9-45d0-8df5-9e65a3a5c7ab" />
+<img width="1810" height="824" alt="Screenshot (72)" src="https://github.com/user-attachments/assets/d0c33b4b-2941-4597-a344-038b7f2d42b2" />
 
 ---
 
