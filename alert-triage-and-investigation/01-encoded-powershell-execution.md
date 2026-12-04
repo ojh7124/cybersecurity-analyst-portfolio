@@ -59,21 +59,6 @@ Event
 
 ### 3.2a Get the parent's GUID
 
-<details>
-<summary>Show full KQL</summary>
-         
-```kql
-Event
-| where TimeGenerated between (datetime(2026-12-03 17:40) .. datetime(2026-12-03 17:55))
-| where Source == "Microsoft-Windows-Sysmon" and EventID == 1
-| where Computer has "DC-01"
-| where EventData has "9b41a0fc-ab07-6b11-0c01-000000001200"
-| parse EventData with * 'Name="ParentProcessGuid">' ParentProcessGuid '<' *
-| project TimeGenerated, ParentProcessGuid
-```
-
-</details>
-
 <img width="1810" height="824" alt="4 2a" src="https://github.com/user-attachments/assets/457e04f9-8499-4ffd-9dae-8976240dabc1" />
 
 ### 3.2b Pivot off the GUID to find the process chain 
