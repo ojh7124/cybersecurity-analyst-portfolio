@@ -1,13 +1,14 @@
 # Investigation 01: Suspicious Encoded PowerShell Execution (Benign Positive)
 
 ## 1. Initial Alert & Ticket
-
 <img width="1920" height="1034" alt="Ticket" src="https://github.com/user-attachments/assets/88bb084a-1cd1-4765-aaa6-ae95d49c0d3d" />
 
 ---
 
 ## 2. Detection Rule
-         
+
+The custom Sentinel analytics rule detecting encoded PowerShell via Sysmon EID 1.
+
 ```kql
 Event
 | where ingestion_time() > ago(5m)
@@ -142,7 +143,7 @@ Event
 
 ---
 
-## 4. Key Artifacts
+## 4. Key Artifacts & IOCs
 
 | Artifact | Value |
 |---|---|
@@ -156,6 +157,8 @@ Event
 | Follow-on activity | None observed (only `__PSScriptPolicyTest_oe0seo2a.l2s.ps1`, expected PowerShell behaviour) |
 | Time of activity | 2026-12-03 17:46:47 UTC |
 
+No malicious indicators (IOCs) were identified.
+
 ---
 
 ## 5. Conclusion
@@ -164,6 +167,7 @@ Event
 - **Rule severity:** Medium
 - **Framework mapping:** MITRE ATT&CK T1059.001 (PowerShell), T1027.010 (Command Obfuscation)
 - **Summary:** The rule correctly detected encoded PowerShell on a high-value asset, but the activity was an authorised, read-only system information query by an administrator, with no suspicious parent process and no follow-on activity.
+- **Recommendations:** Use named admin accounts and enable Script Block Logging (4104).
 
 ---
 
