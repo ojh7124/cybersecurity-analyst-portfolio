@@ -1,4 +1,4 @@
-# Investigation 01: Suspicious Encoded PowerShell Execution (Benign Positive)
+# Ticket 01: Suspicious Encoded PowerShell Execution (Benign Positive)
 
 ## 1. Initial Alert & Ticket
 <img width="1920" height="1034" alt="Ticket" src="https://github.com/user-attachments/assets/88bb084a-1cd1-4765-aaa6-ae95d49c0d3d" />
