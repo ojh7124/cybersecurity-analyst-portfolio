@@ -11,6 +11,7 @@ Welcome to my Cybersecurity Analyst portfolio! This repository documents my hand
   * Engineered, deployed, configured, and validated custom detection rules in Splunk.
 * **[3. Alert Triage and Investigation](./alert-triage-and-investigation/)**
   * Triaged, investigated, and documented security alerts using Microsoft Sentinel and Jira.
+* **[4. Phishing Analysis](./phishing-analysis/)**
 
 ---
 
