@@ -5,7 +5,7 @@
 | **Sample** | `sample-7247.eml` ([Phishing Pot](https://github.com/rf-peixoto/phishing_pot)) |
 | **Date received** | 2025-06-02 17:55 UTC |
 | **Reported by** | Staff member (simulated user report) |
-| **Analyst** | Oliver [Surname] |
+| **Analyst** | Oliver |
 | **Lure type** | Credential harvesting (malicious link) |
 | **Verdict** | 🔴 Malicious |
 | **MITRE ATT&CK** | T1566.002 – Phishing: Spearphishing Link |
