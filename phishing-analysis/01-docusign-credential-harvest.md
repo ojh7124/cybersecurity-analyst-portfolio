@@ -25,6 +25,8 @@
 
 **Finding:** The display name claims DocuSign, but the address belongs to `lge.com` (LG Electronics), not a DocuSign domain such as `docusign.net`. The Return-Path and Message-ID show the email was really sent through Amazon SES. The footer says it was sent by "Cali Suderman", which matches neither the display name nor the address.
 
+---
+
 ## 2. Authentication
 
 | Check | Result | Domain | Aligned with From? |
@@ -36,6 +38,8 @@
 **Finding:** SPF and DKIM passed, but only for Amazon SES. That proves Amazon's servers sent the email, not that `lge.com` did. Neither check matches the From domain, so DMARC failed. `action=none` means the receiving server didn't reject or quarantine the email because of the DMARC result. Even so, Outlook's spam filter scored it SCL 9 and put it in Junk.
 
 `lge.com` DMARC policy: `[TODO: dig TXT _dmarc.lge.com or check on MXToolbox]`
+
+---
 
 ## 3. Links
 
@@ -51,6 +55,8 @@
 - **Encoded victim data.** The `#` fragment `cm9kcmlnby1m...` decodes from Base64 to the original recipient's email address (redacted). This is a common way to pre-fill the fake login page so it looks more convincing.
 - **Tracking pixel.** A hidden 1x1 image on a third-party domain tells the attacker when the email is opened.
 
+---
+
 ## 4. Attachments
 
 | Filename | SHA-256 | VirusTotal |
@@ -58,6 +64,8 @@
 | *None* | n/a | n/a |
 
 **Finding:** There's no attachment. The email is a single `text/html` part. The body mentions "Declaration and Final Release. pdf" only as bait to get the recipient to click.
+
+---
 
 ## 5. Social Engineering & Red Flags
 
@@ -76,6 +84,8 @@
 📸 `[TODO: screenshot of rendered email]`
 ![Rendered email](screenshots/01-rendered-email.png)
 
+--- 
+
 ## 6. Verification (CyberChef / VirusTotal)
 
 | Tool | What I checked | Result |
@@ -91,6 +101,8 @@
 ![CyberChef Base64 decode](screenshots/01-cyberchef-base64.png)
 ![VirusTotal URL result](screenshots/01-virustotal-url.png)
 
+---
+
 ## 7. IOCs
 
 | Type | Indicator (defanged) |
@@ -101,6 +113,8 @@
 | URL | `hxxps://na3-2494816330289057780140[.]netlify[.]app/QFTHOgC.html` |
 | Domain | `cuidemoselagua[.]org[.]es` |
 | Domain | `dispatcher[.]tdotperformance[.]ca` |
+
+---
 
 ## 8. Verdict
 
