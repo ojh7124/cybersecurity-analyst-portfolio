@@ -16,7 +16,7 @@ Welcome to my Cybersecurity Analyst portfolio! This repository documents my hand
 
 ## Connect With Me 
 * **Role:** Cybersecurity Analyst
-* **Skills:** Log Analysis, Alert Triage, Incident Response, Threat Hunting, Detection Engineering, Endpoint Monitoring and Protection 
+* **Skills:** Log Analysis, Alert Triage, Incident Response, Threat Hunting, Detection Engineering, Endpoint Monitoring and Protection, Phishing Analysis 
 * **Certifications:** CompTIA Network+, CompTIA Security+
 * **LinkedIn:** [View My Profile](https://www.linkedin.com/in/oliver-hughes-cyber)
 * **Email:** ojh7124@gmail.com
