@@ -30,9 +30,9 @@
 
 | Item | Destination / hash (defanged) | VirusTotal |
 |---|---|---|
-| "REVIEW DOCUMENT" button | `hxxps://na3-2494816330289057780140[.]netlify[.]app/QFTHOgC.html` | `[TODO]` |
-| Button hover text (not clickable) | `hxxps://analytics-redirector[.]ziffmedia[.]app/...redirectUrl=hxxps://cuidemoselagua[.]org[.]es//donperi` | `[TODO]` |
-| Tracking pixel | `hxxps://dispatcher[.]tdotperformance[.]ca/wf/open?upn=...` | `[TODO]` |
+| "REVIEW DOCUMENT" button | `hxxps://na3-2494816330289057780140[.]netlify[.]app/QFTHOgC.html` | `1/97 Community Score (Last Analysis Date: 1 year ago)` |
+| Button hover text (not clickable) | `hxxps://analytics-redirector[.]ziffmedia[.]app/...redirectUrl=hxxps://cuidemoselagua[.]org[.]es//donperi` | `9/92 Community Score (Last Analysis Date: 24 days ago)`  |
+| Tracking pixel | `hxxps://dispatcher[.]tdotperformance[.]ca/wf/open?upn=...` | `0/92 Community Score (Last Analysis Date: 1 day ago)` |
 | Attachment | *None* (the "Declaration and Final Release. pdf" is only bait) | n/a |
 
 **Finding:** The hover text shows a different URL from the real link. The real link goes to a throwaway Netlify subdomain. Its `#` fragment is Base64 that decodes to the recipient's email address (redacted). A hidden 1x1 image tells the attacker when the email is opened.
