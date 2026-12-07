@@ -51,7 +51,7 @@ The body was Quoted-Printable encoded, so I decoded it in CyberChef (`From Quote
 | Button hover text (not clickable) | `hxxps://analytics-redirector[.]ziffmedia[.]app/...redirectUrl=hxxps://cuidemoselagua[.]org[.]es//donperi` |
 | Hidden 1x1 tracking pixel | `hxxps://dispatcher[.]tdotperformance[.]ca/wf/open?upn=...` |
 
-<img width="1532" height="1036" alt="Screenshot (74)" src="https://github.com/user-attachments/assets/8483daaf-bfbf-4b5f-aa4a-cb7485b2ad6f" />
+<img width="1530" height="1036" alt="Screenshot (78)" src="https://github.com/user-attachments/assets/407133e3-85ce-4b5d-a5cd-0553ec92b039" />
 
 ### 3.2 Hover Text Mismatch
 The button is the only clickable link. Its `title` attribute (the tooltip shown on hover) displays a ziffmedia redirect URL, but the real `href` goes to a Netlify-hosted page. The tracking pixel loads automatically when images are shown, which tells the attacker the email was opened.
