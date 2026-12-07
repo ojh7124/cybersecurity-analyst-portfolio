@@ -51,12 +51,12 @@ The body was Quoted-Printable encoded, so I decoded it in CyberChef (`From Quote
 | Button hover text (not clickable) | `hxxps://analytics-redirector[.]ziffmedia[.]app/...redirectUrl=hxxps://cuidemoselagua[.]org[.]es//donperi` |
 | Hidden 1x1 tracking pixel | `hxxps://dispatcher[.]tdotperformance[.]ca/wf/open?upn=...` |
 
-![CyberChef URL extraction](screenshots/01-cyberchef-urls.png)
+<img width="1532" height="1036" alt="Screenshot (74)" src="https://github.com/user-attachments/assets/8483daaf-bfbf-4b5f-aa4a-cb7485b2ad6f" />
 
-### 3.3 Hover Text Mismatch
+### 3.2 Hover Text Mismatch
 The button is the only clickable link. Its `title` attribute (the tooltip shown on hover) displays a ziffmedia redirect URL, but the real `href` goes to a Netlify-hosted page. The tracking pixel loads automatically when images are shown, which tells the attacker the email was opened.
 
-![Hover mismatch in Thunderbird](screenshots/01-hover-mismatch.png)
+<img width="998" height="380" alt="Screenshot (76)" src="https://github.com/user-attachments/assets/e2a95271-a8ff-43cd-a995-34577cadd4e1" />
 
 ### 3.3 Encoded Victim Data
 The Netlify URL ends in a `#` fragment: `cm9kcmlnby1m...`. Decoding it with `From Base64` gives the recipient's email address (redacted). This is a common trick for pre-filling the fake login page so it looks more convincing.
