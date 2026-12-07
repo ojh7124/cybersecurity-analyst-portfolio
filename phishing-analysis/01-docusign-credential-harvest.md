@@ -26,20 +26,7 @@
 
 ---
 
-## 2. Links & Attachments
-
-| Item | Destination / hash (defanged) | VirusTotal |
-|---|---|---|
-| "REVIEW DOCUMENT" button | `hxxps://na3-2494816330289057780140[.]netlify[.]app/QFTHOgC.html` | `1/97 Community Score (Last Analysis Date: 1 year ago)` |
-| Button hover text (not clickable) | `hxxps://analytics-redirector[.]ziffmedia[.]app/...redirectUrl=hxxps://cuidemoselagua[.]org[.]es//donperi` | `9/92 Community Score (Last Analysis Date: 24 days ago)`  |
-| Tracking pixel | `hxxps://dispatcher[.]tdotperformance[.]ca/wf/open?upn=...` | `0/92 Community Score (Last Analysis Date: 1 day ago)` |
-| Attachment | *None* (the "Declaration and Final Release. pdf" is only bait) | n/a |
-
-**Finding:** The hover text shows a different URL from the real link. The real link goes to a throwaway Netlify subdomain. Its `#` fragment is Base64 that decodes to the recipient's email address (redacted). A hidden 1x1 image tells the attacker when the email is opened.
-
----
-
-## 3. Red Flags
+## 2. Initial Red Flags
 
 | Red flag | Evidence |
 |---|---|
@@ -53,22 +40,48 @@
 
 ---
 
-## 4. Verification
+## 3. Links & Attachments
 
-| Tool | Check | Result |
+### 3.1 Extracting the URLs
+The body was Quoted-Printable encoded, so I decoded it in CyberChef (`From Quoted Printable` → `Extract URLs` → `Defang URL`). This gave three URLs:
+
+| Item | Destination (defanged) |
+|---|---|
+| "REVIEW DOCUMENT" button | `hxxps://na3-2494816330289057780140[.]netlify[.]app/QFTHOgC.html` |
+| Button hover text (not clickable) | `hxxps://analytics-redirector[.]ziffmedia[.]app/...redirectUrl=hxxps://cuidemoselagua[.]org[.]es//donperi` |
+| Hidden 1x1 tracking pixel | `hxxps://dispatcher[.]tdotperformance[.]ca/wf/open?upn=...` |
+
+![CyberChef URL extraction](screenshots/01-cyberchef-urls.png)
+
+### 3.3 Hover Text Mismatch
+The button is the only clickable link. Its `title` attribute (the tooltip shown on hover) displays a ziffmedia redirect URL, but the real `href` goes to a Netlify-hosted page. The tracking pixel loads automatically when images are shown, which tells the attacker the email was opened.
+
+![Hover mismatch in Thunderbird](screenshots/01-hover-mismatch.png)
+
+### 3.3 Encoded Victim Data
+The Netlify URL ends in a `#` fragment: `cm9kcmlnby1m...`. Decoding it with `From Base64` gives the recipient's email address (redacted). This is a common trick for pre-filling the fake login page so it looks more convincing.
+
+![CyberChef Base64 decode](screenshots/01-cyberchef-base64.png)
+
+### 3.4 Reputation Check (VirusTotal)
+I checked the URLs and domains on VirusTotal. I removed the fragment from the Netlify URL before submitting, so the victim's data wasn't shared.
+
+| Indicator | Detections | Checked |
 |---|---|---|
-| CyberChef | `From Quoted Printable` on the body | Readable HTML |
-| CyberChef | `Extract URLs` → `Defang URL` | 3 URLs (Section 2) |
-| CyberChef | `From Base64` on the URL fragment | Recipient email (redacted) |
-| VirusTotal | Netlify URL (fragment removed) | `[TODO]` |
-| VirusTotal | `cuidemoselagua[.]org[.]es` | `[TODO]` |
+| Netlify URL | [x/9x] | [date] |
+| `cuidemoselagua[.]org[.]es` | [x/9x] | [date] |
+| `tdotperformance[.]ca` | [x/9x] | [date] |
 
-📸 `[TODO: CyberChef / VirusTotal screenshots]`
-![Screenshot](screenshots/01-cyberchef-base64.png)
+[One line interpreting the results, e.g. "The Netlify URL was flagged by X vendors. Low scores on the other domains are expected because they are likely taken down or are legitimate services being misused."]
+
+![VirusTotal Netlify result](screenshots/01-virustotal-netlify.png)
+
+### 3.5 Attachments
+None. The email is a single `text/html` part. "Declaration and Final Release. pdf" is just text in the body, used as bait to get the recipient to click.
 
 ---
 
-## 5. Verdict
+## 4. Verdict
 
 - **Malicious:** Credential harvesting. The spoofed sender, the DMARC failure, the mismatched link with encoded victim data, the urgency language and the instruction to move the email out of Junk all point to an attempt to steal credentials.
 - **Action:** Block the sender and the URLs, purge matching emails from mailboxes, and reset credentials and revoke sessions for anyone who clicked.
