@@ -66,15 +66,15 @@ The Netlify URL ends in a `#` fragment: `cm9kcmlnby1m...`. Decoding it with `Fro
 ### 3.4 Reputation Check (VirusTotal)
 I checked the URLs and domains on VirusTotal. I removed the fragment from the Netlify URL before submitting, so the victim's data wasn't shared.
 
-| Indicator | Detections | Checked |
+| Indicator | Detections | Last analysed |
 |---|---|---|
-| Netify URL | [1/97] | [Last Analysis Date: 1 year ago] |
-| `cuidemoselagua[.]org[.]es` | [9/92] | [Last Analysis Date: 24 days ago] |
-| `tdotperformance[.]ca` | [0/92] | [Last Analysis Date: 1 day ago] |
+| Netlify URL | 1/97 | 2025-06-04 |
+| `cuidemoselagua[.]org[.]es` | 9/92 | 2026-11-12 |
+| `tdotperformance[.]ca` | 0/92 | 2026-12-05 |
 
-[One line interpreting the results, e.g. "The Netlify URL was flagged by X vendors. Low scores on the other domains are expected because they are likely taken down or are legitimate services being misused."]
+Checked 7 Dec 2026. The redirect destination `cuidemoselagua[.]org[.]es` is flagged by 9 vendors, which confirms it as malicious. The Netlify page was flagged by only 1/97 despite being the actual phishing link. Free hosting on a trusted domain like Netlify often isn't flagged quickly, so a low score doesn't mean a URL is safe. The tracking domain scoring 0/92 is expected, because it only records email opens and doesn't host a payload.
 
-<img width="1920" height="1032" alt="Screenshot (79)" src="https://github.com/user-attachments/assets/5d07a3af-2761-4680-9279-53b20e6e4043" />
+<img width="1920" height="560" alt="Screenshot (79)" src="https://github.com/user-attachments/assets/960be2f5-cff5-4cd2-ac54-65ff33af472d" />
 
 ### 3.5 Attachments
 None. The email is a single `text/html` part. "Declaration and Final Release. pdf" is just text in the body, used as bait to get the recipient to click.
