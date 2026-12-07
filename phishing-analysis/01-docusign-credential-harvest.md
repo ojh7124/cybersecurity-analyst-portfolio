@@ -57,16 +57,6 @@
 
 ---
 
-## 4. Attachments
-
-| Filename | SHA-256 | VirusTotal |
-|---|---|---|
-| *None* | n/a | n/a |
-
-**Finding:** There's no attachment. The email is a single `text/html` part. The body mentions "Declaration and Final Release. pdf" only as bait to get the recipient to click.
-
----
-
 ## 5. Social Engineering & Red Flags
 
 | Red flag | Evidence |
