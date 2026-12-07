@@ -49,8 +49,7 @@
 | Filter evasion | "please move message to Inbox folder" (highlighted in yellow) |
 | Generic greeting | Greets the recipient by email address, not by name |
 
-📸 `[TODO: screenshot of rendered email]`
-![Rendered email](screenshots/01-rendered-email.png)
+<img width="1920" height="944" alt="Screenshot (73)" src="https://github.com/user-attachments/assets/eb8208fa-8c9e-4851-8049-d159e7fb4838" />
 
 ---
 
