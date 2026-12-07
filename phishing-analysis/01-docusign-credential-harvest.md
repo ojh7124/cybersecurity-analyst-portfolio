@@ -68,13 +68,13 @@ I checked the URLs and domains on VirusTotal. I removed the fragment from the Ne
 
 | Indicator | Detections | Checked |
 |---|---|---|
-| Netlify URL | [x/9x] | [date] |
-| `cuidemoselagua[.]org[.]es` | [x/9x] | [date] |
-| `tdotperformance[.]ca` | [x/9x] | [date] |
+| Netify URL | [1/97] | [Last Analysis Date: 1 year ago] |
+| `cuidemoselagua[.]org[.]es` | [9/92] | [Last Analysis Date: 24 days ago] |
+| `tdotperformance[.]ca` | [0/92] | [Last Analysis Date: 1 day ago] |
 
 [One line interpreting the results, e.g. "The Netlify URL was flagged by X vendors. Low scores on the other domains are expected because they are likely taken down or are legitimate services being misused."]
 
-![VirusTotal Netlify result](screenshots/01-virustotal-netlify.png)
+<img width="1920" height="1032" alt="Screenshot (79)" src="https://github.com/user-attachments/assets/5d07a3af-2761-4680-9279-53b20e6e4043" />
 
 ### 3.5 Attachments
 None. The email is a single `text/html` part. "Declaration and Final Release. pdf" is just text in the body, used as bait to get the recipient to click.
