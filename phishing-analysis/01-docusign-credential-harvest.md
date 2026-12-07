@@ -22,7 +22,56 @@
 | DKIM | Pass (`amazonses.com`, aligned: N) |
 | DMARC | **Fail** (`lge.com`, action=none) |
 
-**Finding:** The display
+**Finding:** The display name claims DocuSign, but the address belongs to LG Electronics (`lge.com`), and the email was actually sent through Amazon SES. SPF and DKIM passed only for Amazon's domain, not for the From domain, so DMARC failed. The footer says the sender is "Cali Suderman", which doesn't match the header. Outlook still put the email in Junk (SCL 9).
+
+---
+
+## 2. Links & Attachments
+
+| Item | Destination / hash (defanged) | VirusTotal |
+|---|---|---|
+| "REVIEW DOCUMENT" button | `hxxps://na3-2494816330289057780140[.]netlify[.]app/QFTHOgC.html` | `[TODO]` |
+| Button hover text (not clickable) | `hxxps://analytics-redirector[.]ziffmedia[.]app/...redirectUrl=hxxps://cuidemoselagua[.]org[.]es//donperi` | `[TODO]` |
+| Tracking pixel | `hxxps://dispatcher[.]tdotperformance[.]ca/wf/open?upn=...` | `[TODO]` |
+| Attachment | *None* (the "Declaration and Final Release. pdf" is only bait) | n/a |
+
+**Finding:** The hover text shows a different URL from the real link. The real link goes to a throwaway Netlify subdomain. Its `#` fragment is Base64 that decodes to the recipient's email address (redacted). A hidden 1x1 image tells the attacker when the email is opened.
+
+---
+
+## 3. Red Flags
+
+| Red flag | Evidence |
+|---|---|
+| Urgency / pressure | "TOP URGENT! Document to review and sign today" |
+| Brand impersonation | DocuSign name, colours and copied footer text; the logo image is broken |
+| Spelling / grammar | "All document is pending Please DocuSign", "Review document file link" |
+| Filter evasion | "please move message to Inbox folder" (highlighted in yellow) |
+| Generic greeting | Greets the recipient by email address, not by name |
+
+📸 `[TODO: screenshot of rendered email]`
+![Rendered email](screenshots/01-rendered-email.png)
+
+---
+
+## 4. Verification
+
+| Tool | Check | Result |
+|---|---|---|
+| CyberChef | `From Quoted Printable` on the body | Readable HTML |
+| CyberChef | `Extract URLs` → `Defang URL` | 3 URLs (Section 2) |
+| CyberChef | `From Base64` on the URL fragment | Recipient email (redacted) |
+| VirusTotal | Netlify URL (fragment removed) | `[TODO]` |
+| VirusTotal | `cuidemoselagua[.]org[.]es` | `[TODO]` |
+
+📸 `[TODO: CyberChef / VirusTotal screenshots]`
+![Screenshot](screenshots/01-cyberchef-base64.png)
+
+---
+
+## 5. Verdict
+
+**Malicious: credential harvesting.** The spoofed sender, the DMARC failure, the mismatched link with encoded victim data, the urgency language and the instruction to move the email out of Junk all point to an attempt to steal credentials. **Action:** Block the sender and the URLs, purge matching emails from mailboxes, and reset credentials and revoke sessions for anyone who clicked.
 
 ---
 
