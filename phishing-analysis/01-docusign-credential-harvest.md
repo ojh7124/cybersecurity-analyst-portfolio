@@ -61,7 +61,7 @@ The button is the only clickable link. Its `title` attribute (the tooltip shown 
 ### 3.3 Encoded Victim Data
 The Netlify URL ends in a `#` fragment: `cm9kcmlnby1m...`. Decoding it with `From Base64` gives the recipient's email address (redacted). This is a common trick for pre-filling the fake login page so it looks more convincing.
 
-![CyberChef Base64 decode](screenshots/01-cyberchef-base64.png)
+<img width="1528" height="1034" alt="Screenshot (77)" src="https://github.com/user-attachments/assets/3d21b1ab-8758-46e9-813b-0bba5be9f3b6" />
 
 ### 3.4 Reputation Check (VirusTotal)
 I checked the URLs and domains on VirusTotal. I removed the fragment from the Netlify URL before submitting, so the victim's data wasn't shared.
