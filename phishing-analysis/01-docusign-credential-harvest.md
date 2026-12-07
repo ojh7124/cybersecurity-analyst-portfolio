@@ -71,7 +71,8 @@
 
 ## 5. Verdict
 
-**Malicious: credential harvesting.** The spoofed sender, the DMARC failure, the mismatched link with encoded victim data, the urgency language and the instruction to move the email out of Junk all point to an attempt to steal credentials. **Action:** Block the sender and the URLs, purge matching emails from mailboxes, and reset credentials and revoke sessions for anyone who clicked.
+- **Malicious:** Credential harvesting. The spoofed sender, the DMARC failure, the mismatched link with encoded victim data, the urgency language and the instruction to move the email out of Junk all point to an attempt to steal credentials.
+- **Action:** Block the sender and the URLs, purge matching emails from mailboxes, and reset credentials and revoke sessions for anyone who clicked.
 
 ---
 
