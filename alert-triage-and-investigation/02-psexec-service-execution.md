@@ -186,4 +186,5 @@ Event
 
 ## 6. Ticket Documentation
 
-<img width="1920" height="1036" alt="Screenshot (86)" src="https://github.com/user-attachments/assets/cd52b2f6-a8b4-4484-8220-8fa2a148dc06" />
+<img width="1920" height="1034" alt="Screenshot (88)" src="https://github.com/user-attachments/assets/b11071cb-ffea-497e-ad27-9b9c77b21a7a" />
+
