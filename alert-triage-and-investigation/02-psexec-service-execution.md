@@ -54,7 +54,7 @@ psexec
 
 ```kql
 Event
-| where TimeGenerated > ago(1h)
+| where TimeGenerated between (datetime(2026-12-23 17:00) .. datetime(2026-12-23 18:00))
 | where Source == "Microsoft-Windows-Sysmon" and EventID == 1
 | where Computer has "DC-01"
 | parse EventData with * 'Name="Image">' Image '<' *
@@ -66,7 +66,7 @@ Event
 
 </details>
 
-*[Screenshot: Sentinel result showing PSEXESVC.exe on DC-01 with parent services.exe]*
+<img width="1920" height="974" alt="Screenshot (82)" src="https://github.com/user-attachments/assets/78a8bb49-a721-4e38-961b-73f3d10d25e8" />
 
 ### 3.1b Confirm this is PsExec remote execution
 - **Looking for:** Whether `PSEXESVC.exe` genuinely indicates PsExec lateral movement rather than something benign.
@@ -84,7 +84,7 @@ Event
 ```kql
 let PsexecGuid = "[PROCESS GUID]";
 Event
-| where TimeGenerated > ago(1h)
+| where TimeGenerated between (datetime(2026-12-23 17:00) .. datetime(2026-12-23 18:00))
 | where Source == "Microsoft-Windows-Sysmon" and EventID == 1
 | where Computer has "DC-01"
 | where EventData has PsexecGuid
@@ -112,7 +112,7 @@ Event
 
 ```kql
 Event
-| where TimeGenerated > ago(1h)
+| where TimeGenerated between (datetime(2026-12-23 17:00) .. datetime(2026-12-23 18:00))
 | where Source == "Microsoft-Windows-Sysmon" and EventID == 1
 | where Computer has "DC-01"
 | parse EventData with * 'Name="Image">' Image '<' *
@@ -138,7 +138,7 @@ Event
 
 ```kql
 Event
-| where TimeGenerated > ago(1h)
+| where TimeGenerated between (datetime(2026-12-23 17:00) .. datetime(2026-12-23 18:00))
 | where Source == "Microsoft-Windows-Sysmon" and EventID in (1, 3, 11, 22)
 | where Computer has "DC-01"
 | extend Activity = case(
@@ -171,7 +171,7 @@ Event
 
 ```kql
 SecurityEvent
-| where TimeGenerated > ago(1h)
+| where TimeGenerated between (datetime(2026-12-23 17:00) .. datetime(2026-12-23 18:00))
 | where Computer has "DC-01"
 | where EventID == 4624 and LogonType == 3
 | project TimeGenerated, TargetAccount, IpAddress, LogonType, LogonProcessName
