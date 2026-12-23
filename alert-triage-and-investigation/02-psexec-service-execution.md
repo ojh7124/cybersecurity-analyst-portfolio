@@ -161,14 +161,12 @@ Event
 | Source host | `CLIENT-01` (192.168.252.20) |
 | Account | `CORP\Administrator` |
 | Technique | PsExec service execution (`C:\Windows\PSEXESVC.exe`) |
-| Process GUID | `[PROCESS GUID]` |
+| Process GUID | `{9b41a0fc-ffe6-6b2b-bd02-000000001600}` |
 | Parent process | `C:\Windows\System32\services.exe` |
 | Commands executed | `whoami`, `hostname`, `net group /domain`, `nltest /dclist:corp` |
-| Logon | Network logon (4624, type 3) from `192.168.252.20` |
-| Follow-on activity | None beyond local recon `[confirm]` |
-| Time of activity | `[TIME]` UTC |
-
-Indicators are consistent with hands-on-keyboard lateral movement.
+| Logon | Network logon (4624, type 3) as `CORP\Administrator` from `192.168.252.20`, over NTLM (`NtLmSsp`) |
+| Follow-on activity | None — local AD enumeration only, no network, file or DNS activity |
+| Time of activity | `2026-12-23 17:07:50` UTC |
 
 ---
 
