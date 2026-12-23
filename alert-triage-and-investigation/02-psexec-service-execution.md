@@ -123,7 +123,7 @@ SecurityEvent
 
 ---
 
-### 3.4a Check for follow-on activity
+### 3.4 Check for follow-on activity
 - **Looking for:** Any network connections (EID 3), file creations (EID 11) or DNS queries (EID 22) from the chain, because a real intrusion usually downloads, drops or beacons out next.
 - **Found:** No network connections, file creations or DNS queries originated from the PsExec chain. The reconnaissance was local Active Directory enumeration only — no download, drop or outbound beacon observed.
 
