@@ -1,8 +1,9 @@
-# Ticket 03: PsExec Service Execution on a Domain Controller (True Positive)
+# Ticket 02: PsExec Service Execution on a Domain Controller (True Positive)
 
 ## 1. Initial Alert & Ticket
 
-*[Screenshot: the auto-generated Jira ticket "[High] PsExec Service Execution (PSEXESVC)" with the entities and process block populated]*
+<img width="1920" height="1035" alt="Screenshot (80)" src="https://github.com/user-attachments/assets/4a812563-95d2-46d0-bbc3-17397dc628a4" />
+<img width="1920" height="1035" alt="Screenshot (81)" src="https://github.com/user-attachments/assets/07835d7c-1662-4338-8831-d9d5e871799d" />
 
 ---
 
