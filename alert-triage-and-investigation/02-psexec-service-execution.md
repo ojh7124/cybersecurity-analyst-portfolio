@@ -47,7 +47,8 @@ psexec
 
 ### 3.1a Find the triggering event
 - **Looking for:** The Sysmon process creation event (EID 1) that fired the rule, to confirm PSEXESVC ran and get its process GUID.
-- **Found:** `PSEXESVC.exe` created on DC-01 at `[TIME]` UTC, parent process `services.exe`. Process GUID `[PROCESS GUID]`.
+- **Found:** `PSEXESVC.exe` created on DC-01 at `5:07:50` UTC, parent process `services.exe`. Process GUID `
+{9b41a0fc-ffe6-6b2b-bd02-000000001600}`.
 
 <details>
 <summary>Show full KQL</summary>
