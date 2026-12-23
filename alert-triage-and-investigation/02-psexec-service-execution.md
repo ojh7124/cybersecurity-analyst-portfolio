@@ -47,8 +47,7 @@ psexec
 
 ### 3.1a Find the triggering event
 - **Looking for:** The Sysmon process creation event (EID 1) that fired the rule, to confirm PSEXESVC ran and get its process GUID.
-- **Found:** `PSEXESVC.exe` created on DC-01 at `5:07:50` UTC, parent process `services.exe`. Process GUID `
-{9b41a0fc-ffe6-6b2b-bd02-000000001600}`.
+- **Found:** `PSEXESVC.exe` created on DC-01 at `5:07:50` UTC, parent process `services.exe`. Process GUID `{9b41a0fc-ffe6-6b2b-bd02-000000001600}`.
 
 <details>
 <summary>Show full KQL</summary>
@@ -68,10 +67,6 @@ Event
 </details>
 
 <img width="1920" height="974" alt="Screenshot (82)" src="https://github.com/user-attachments/assets/78a8bb49-a721-4e38-961b-73f3d10d25e8" />
-
-### 3.1b Confirm this is PsExec remote execution
-- **Looking for:** Whether `PSEXESVC.exe` genuinely indicates PsExec lateral movement rather than something benign.
-- **Found:** The binary is `C:\Windows\PSEXESVC.exe`, launched by `services.exe`. PsExec works by copying `PSEXESVC.exe` to the target and starting it as a Windows service, so a `services.exe` parent confirms this was remote service execution on the DC (T1569.002), not a local process. *(Read directly from the 3.1a result — no separate query needed.)*
 
 ---
 
