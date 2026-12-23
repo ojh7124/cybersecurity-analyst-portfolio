@@ -125,7 +125,7 @@ SecurityEvent
 
 ### 3.4a Check for follow-on activity
 - **Looking for:** Any network connections (EID 3), file creations (EID 11) or DNS queries (EID 22) from the chain, because a real intrusion usually downloads, drops or beacons out next.
-- **Found:** `[FILL / confirm against your results]` No outbound network connections, file drops or DNS queries beyond the local domain lookups the recon commands make. The activity was confined to on-host reconnaissance.
+- **Found:** No network connections, file creations or DNS queries originated from the PsExec chain. The reconnaissance was local Active Directory enumeration only — no download, drop or outbound beacon observed.
 
 <details>
 <summary>Show full KQL</summary>
@@ -150,42 +150,6 @@ Event
 ```
 
 </details>
-
-*[Screenshot: Sentinel result for the follow-on activity query]*
-
----
-
-### 3.4b Check for spread to other hosts
-- **Looking for:** Whether PsExec or the compromised account reached any host beyond DC-01, because lateral movement is rarely a single hop.
-- **Found:** `[FILL / confirm against your results]` PSEXESVC ran only on DC-01, and `CORP\Administrator` made no other network logons in the window — no evidence the intrusion spread further at this stage.
-
-<details>
-<summary>Show full KQL</summary>
-
-```kql
-// PsExec service execution on any host
-Event
-| where TimeGenerated between (datetime(2026-12-23 17:00) .. datetime(2026-12-23 18:00))
-| where Source == "Microsoft-Windows-Sysmon" and EventID == 1
-| parse EventData with * 'Name="Image">' Image '<' *
-| where Image endswith "PSEXESVC.exe"
-| project TimeGenerated, Computer, Image
-| sort by TimeGenerated asc
-```
-
-```kql
-// Network logons by the compromised account across the estate
-SecurityEvent
-| where TimeGenerated between (datetime(2026-12-23 17:00) .. datetime(2026-12-23 18:00))
-| where EventID == 4624 and LogonType == 3
-| where TargetUserName == "Administrator"
-| project TimeGenerated, Computer, TargetAccount, IpAddress
-| sort by TimeGenerated asc
-```
-
-</details>
-
-*[Screenshot: Sentinel results for the two spread-check queries]*
 
 ---
 
