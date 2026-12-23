@@ -104,7 +104,7 @@ Event
 ### 3.3 Trace the source
 - **Looking for:** The logon behind the PsExec connection, to see where it came from and which account was used.
 - **Found:** The PsExec connection authenticated as `CORP\Administrator` from `192.168.252.20` — CLIENT-01, a user workstation — as a Type 3 (network) logon at `17:07:50` UTC over NTLM (`NtLmSsp`). A workstation authenticating to a domain controller with a domain admin account — and over NTLM rather than the Kerberos the DC normally uses — is not legitimate administration; this is lateral movement.
-- 
+
 <details>
 <summary>Show full KQL</summary>
 
