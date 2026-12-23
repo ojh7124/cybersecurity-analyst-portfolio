@@ -101,9 +101,31 @@ Event
 
 ---
 
-### 3.3 Checking follow-on activity
-- **Looking for:** Any network connections (EID 3), file creations (EID 11) or DNS queries (EID 22) from the chain, because real intrusions usually download, drop or beacon out next.
-- **Found:** No outbound network connections, file drops or DNS queries beyond the local domain lookups the recon commands make. The activity was confined to on-host reconnaissance. `[Confirm against your results.]`
+### 3.3 Trace the source
+- **Looking for:** The logon behind the PsExec connection, to see where it came from and which account was used.
+- **Found:** The PsExec connection authenticated as `CORP\Administrator` from `192.168.252.20` — CLIENT-01, a user workstation — as a Type 3 (network) logon at `17:07:50` UTC over NTLM (`NtLmSsp`). A workstation authenticating to a domain controller with a domain admin account — and over NTLM rather than the Kerberos the DC normally uses — is not legitimate administration; this is lateral movement.
+- 
+<details>
+<summary>Show full KQL</summary>
+
+```kql
+SecurityEvent
+| where TimeGenerated between (datetime(2026-12-23 17:07:50) .. datetime(2026-12-23 17:08))
+| where Computer has "DC-01"
+| where EventID == 4624 and LogonType == 3
+| project TimeGenerated, TargetAccount, IpAddress, LogonType, LogonProcessName
+| sort by TimeGenerated asc
+```
+
+</details>
+
+<img width="1920" height="974" alt="Screenshot (85)" src="https://github.com/user-attachments/assets/9770a4d0-8bed-4282-ae23-587c9e66861a" />
+
+---
+
+### 3.4a Check for follow-on activity
+- **Looking for:** Any network connections (EID 3), file creations (EID 11) or DNS queries (EID 22) from the chain, because a real intrusion usually downloads, drops or beacons out next.
+- **Found:** `[FILL / confirm against your results]` No outbound network connections, file drops or DNS queries beyond the local domain lookups the recon commands make. The activity was confined to on-host reconnaissance.
 
 <details>
 <summary>Show full KQL</summary>
@@ -111,10 +133,9 @@ Event
 ```kql
 Event
 | where TimeGenerated between (datetime(2026-12-23 17:00) .. datetime(2026-12-23 18:00))
-| where Source == "Microsoft-Windows-Sysmon" and EventID in (1, 3, 11, 22)
+| where Source == "Microsoft-Windows-Sysmon" and EventID in (3, 11, 22)
 | where Computer has "DC-01"
 | extend Activity = case(
-    EventID == 1,  "Process created",
     EventID == 3,  "Network connection",
     EventID == 11, "File created",
     EventID == 22, "DNS query",
@@ -134,29 +155,37 @@ Event
 
 ---
 
-### 3.4a Find the remote logon
-- **Looking for:** The authentication event behind the PsExec connection, to see where it came from.
-- **Found:** Security EID 4624 at `[TIME]` UTC: LogonType 3 (Network), account `CORP\Administrator`, source IP `192.168.252.20`.
+### 3.4b Check for spread to other hosts
+- **Looking for:** Whether PsExec or the compromised account reached any host beyond DC-01, because lateral movement is rarely a single hop.
+- **Found:** `[FILL / confirm against your results]` PSEXESVC ran only on DC-01, and `CORP\Administrator` made no other network logons in the window — no evidence the intrusion spread further at this stage.
 
 <details>
 <summary>Show full KQL</summary>
 
 ```kql
+// PsExec service execution on any host
+Event
+| where TimeGenerated between (datetime(2026-12-23 17:00) .. datetime(2026-12-23 18:00))
+| where Source == "Microsoft-Windows-Sysmon" and EventID == 1
+| parse EventData with * 'Name="Image">' Image '<' *
+| where Image endswith "PSEXESVC.exe"
+| project TimeGenerated, Computer, Image
+| sort by TimeGenerated asc
+```
+
+```kql
+// Network logons by the compromised account across the estate
 SecurityEvent
 | where TimeGenerated between (datetime(2026-12-23 17:00) .. datetime(2026-12-23 18:00))
-| where Computer has "DC-01"
 | where EventID == 4624 and LogonType == 3
-| project TimeGenerated, TargetAccount, IpAddress, LogonType, LogonProcessName
+| where TargetUserName == "Administrator"
+| project TimeGenerated, Computer, TargetAccount, IpAddress
 | sort by TimeGenerated asc
 ```
 
 </details>
 
-*[Screenshot: Sentinel result showing the 4624 Type 3 logon from 192.168.252.20]*
-
-### 3.4b Assess the source
-- **Looking for:** Whether that source is expected for administrative activity on a domain controller.
-- **Found:** The logon came from `192.168.252.20` — CLIENT-01, a user workstation. Administrators manage DCs from a jump box or privileged access workstation, not from a user endpoint. A workstation authenticating to a domain controller over SMB and running PsExec is not legitimate administration; it is lateral movement. *(Read from the 3.4a result — no separate query needed.)*
+*[Screenshot: Sentinel results for the two spread-check queries]*
 
 ---
 
