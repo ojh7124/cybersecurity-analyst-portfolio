@@ -93,7 +93,7 @@ Event
 
 </details>
 
-*[Screenshot: Sentinel result showing cmd.exe (parent PSEXESVC) with the recon command line]*
+<img width="1920" height="974" alt="Screenshot (83)" src="https://github.com/user-attachments/assets/c7e9215c-f618-48fd-bea5-d69a4194a3a3" />
 
 ### 3.2b Trace the reconnaissance commands
 - **Looking for:** The individual commands `cmd.exe` ran, to understand what the attacker was trying to learn.
@@ -121,7 +121,7 @@ Event
 
 </details>
 
-*[Screenshot: Sentinel result showing whoami / hostname / net / nltest spawned by cmd.exe]*
+<img width="1920" height="974" alt="Screenshot (84)" src="https://github.com/user-attachments/assets/a0b6b934-5f56-400d-89f6-cafbb76af97d" />
 
 ---
 
