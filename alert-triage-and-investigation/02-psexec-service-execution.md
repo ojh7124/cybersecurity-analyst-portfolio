@@ -70,15 +70,19 @@ Event
 
 ---
 
-### 3.2a Pivot off the GUID to find what was executed
-- **Looking for:** The child processes spawned under PSEXESVC, because that is what was actually run on the domain controller.
-- **Found:** `cmd.exe` spawned by PSEXESVC running `whoami & hostname & net group /domain & nltest /dclist:corp` — a chain of reconnaissance commands executed moments after landing.
+### 3.2 Pivot off the GUID to find what was executed
+- **Looking for:** The child processes spawned under PSEXESVC, because that is what was actually ran on the domain controller.
+- **Found:** Four discovery commands against the domain:
+  - `whoami` — confirm the compromised identity (T1033)
+  - `hostname` — confirm the host (T1082)
+  - `net group /domain` — enumerate domain groups (T1069.002)
+  - `nltest /dclist:corp` — enumerate domain controllers (T1018)
 
 <details>
 <summary>Show full KQL</summary>
 
 ```kql
-let PsexecGuid = "[PROCESS GUID]";
+let PsexecGuid = "{9b41a0fc-ffe6-6b2b-bd02-000000001600}";
 Event
 | where TimeGenerated between (datetime(2026-12-23 17:00) .. datetime(2026-12-23 18:00))
 | where Source == "Microsoft-Windows-Sysmon" and EventID == 1
@@ -94,34 +98,6 @@ Event
 </details>
 
 <img width="1920" height="974" alt="Screenshot (83)" src="https://github.com/user-attachments/assets/c7e9215c-f618-48fd-bea5-d69a4194a3a3" />
-
-### 3.2b Trace the reconnaissance commands
-- **Looking for:** The individual commands `cmd.exe` ran, to understand what the attacker was trying to learn.
-- **Found:** Four discovery commands against the domain:
-  - `whoami` — confirm the compromised identity (T1033)
-  - `hostname` — confirm the host (T1082)
-  - `net group /domain` — enumerate domain groups (T1069.002)
-  - `nltest /dclist:corp` — enumerate domain controllers (T1018)
-
-<details>
-<summary>Show full KQL</summary>
-
-```kql
-Event
-| where TimeGenerated between (datetime(2026-12-23 17:00) .. datetime(2026-12-23 18:00))
-| where Source == "Microsoft-Windows-Sysmon" and EventID == 1
-| where Computer has "DC-01"
-| parse EventData with * 'Name="Image">' Image '<' *
-| parse EventData with * 'Name="CommandLine">' CommandLine '<' *
-| parse EventData with * 'Name="ParentImage">' ParentImage '<' *
-| where ParentImage endswith "cmd.exe"
-| project TimeGenerated, Image, CommandLine, ParentImage
-| sort by TimeGenerated asc
-```
-
-</details>
-
-<img width="1920" height="974" alt="Screenshot (84)" src="https://github.com/user-attachments/assets/a0b6b934-5f56-400d-89f6-cafbb76af97d" />
 
 ---
 
