@@ -186,31 +186,4 @@ Event
 
 ## 6. Ticket Documentation
 
-*[Screenshot: the Jira ticket closed as True Positive with your closing comment]*
-
-<details>
-<summary>Closing comment (paste into Jira)</summary>
-
-```
-Verdict: True Positive — lateral movement to DC-01.
-
-Timeline (UTC):
-- [TIME] Network logon (4624 type 3) to DC-01 from 192.168.252.20 (CLIENT-01), CORP\Administrator
-- [TIME] PSEXESVC.exe started on DC-01 (parent services.exe)
-- [TIME] cmd.exe ran: whoami, hostname, net group /domain, nltest /dclist:corp
-
-Findings:
-- PsExec service execution on a domain controller, sourced from a user workstation.
-- Privileged account used from an endpoint, not a jump box — no change record accounts for it.
-- Immediate domain and DC enumeration (T1069.002, T1018).
-- No outbound network, file drops or DNS observed beyond local recon.
-
-Actions taken / recommended:
-- Isolate CLIENT-01, disable and reset CORP\Administrator.
-- Scope other hosts for the same account and PSEXESVC.
-- Restrict admin-share/PsExec to tiered admin hosts; alert on PSEXESVC on DCs.
-
-Escalated and closed in Sentinel as True Positive.
-```
-
-</details>
+<img width="1920" height="1036" alt="Screenshot (86)" src="https://github.com/user-attachments/assets/cd52b2f6-a8b4-4484-8220-8fa2a148dc06" />
